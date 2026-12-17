@@ -12,6 +12,14 @@ Mighthawk Studios'un oyun geliştirme ve stüdyo yönetimi simülasyonu. Güncel
 - [Founder OS web demosu](Tools/Web/README_TR.md) örnek servisleri ve C# modellerini WebAssembly ile çalıştırır.
 - [Önceki tasarım ve test belgeleri](Docs) UI-01, UI-02 ve UI-03 sürümlerinin tarihsel kayıtlarıdır.
 
+## İlk Stüdyom
+
+[StudioWeb](StudioWeb) bağımsız tarayıcı prototipidir. Bir oyun fikri seçin, geliştirmeye katkı yapın ve oyunu yayınlayın. İlk ekipmanı yerleştirdiğinizde sonraki projenin tahmini değişir. İkinci yayından sonra ekip kurabilirsiniz. İlerleme aynı tarayıcıda ve site adresinde saklanır. Bu sürümün kayıtları ile Founder OS demosunun kayıtları ayrıdır.
+
+Hızlı deneme için depo kökünde `python3 -m http.server 5173 --bind 127.0.0.1 --directory StudioWeb` komutunu çalıştırıp [yerel oyunu](http://127.0.0.1:5173/) açın.
+
+Kurallar `engine.js`, etkileşimler `ui.js`, sayfa ve görünüm `layout.html` ile `ui.css` içindedir. Kaynakları veya SVG çizimlerini değiştirdiğinizde `python3 StudioWeb/build.py` ile `index.html` dosyasını yenileyin. Statik dağıtım için yalnızca bu dosya ve yanındaki `media/` klasörü gerekir. Font lisanslarını koruyun.
+
 ## Depo geçmişi
 
 [Indie-Founder](https://github.com/umutakcann/Indie-Founder) deposunun ilk `main` sürümü `archive/indie-founder-main` dalında (`2ebeb1a`), UI-03 sürümü `claude/ui-01-03` dalında (`d245369`) korunur. Güncel `main` tüm bu geçmişi içerir.
@@ -28,4 +36,12 @@ python3 -B -m unittest discover -s Tools/Integration
 dotnet publish Tools/Web/Web.csproj -c Release
 node Tools/Web/smoke.mjs Tools/Web/bin/Release/net8.0/publish/wwwroot
 node Tools/Web/denge.mjs Tools/Web/bin/Release/net8.0/publish/wwwroot
+```
+
+İlk Stüdyom için kaynaklarla derlemenin eşleşmesini, oyun kurallarını ve sayfa etkileşimlerini sınayın. Etkileşim testleri jsdom kullanır.
+
+```sh
+python3 StudioWeb/build.py --check
+npm ci --prefix StudioWeb --ignore-scripts
+npm test --prefix StudioWeb
 ```

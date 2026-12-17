@@ -1,0 +1,10 @@
+{
+  "name": "indie-founder-studio-web",
+  "private": true,
+  "scripts": {
+    "test": "node test-engine.cjs && node check-room.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

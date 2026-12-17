@@ -1,2 +1,6 @@
 # Kurulum aracı bu dosyaların SHA-256 özetlerini bayt düzeyinde doğrular.
 Assets/IndieFounder/UI01/** -text
+
+# HTML içine gömülen SVG verilerini Windows ve Linux üzerinde aynı tut.
+StudioWeb/*.svg text eol=lf
+StudioWeb/*.html text eol=lf
