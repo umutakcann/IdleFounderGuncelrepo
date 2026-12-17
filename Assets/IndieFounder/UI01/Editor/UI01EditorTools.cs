@@ -5,7 +5,9 @@ using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
+using IndieFounder.UI01.Demo;
 
 namespace IndieFounder.UI01.Editor
 {
@@ -65,19 +67,89 @@ namespace IndieFounder.UI01.Editor
 
         public const string MenuScenePath = Root + "/Scenes/UI03_MainMenuDemo.unity";
 
-        [MenuItem("Indie Founder 3D/UI-03/Create Main Menu Demo Scene")]
-        public static void CreateMainMenuDemoScene()
+        // Explicit preview only. Never install a runtime bootstrap into the user's game.
+        [MenuItem("Indie Founder 3D/Play Main Menu Demo")]
+        public static void PlayMainMenuDemo()
         {
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            var start = EditorSceneManager.playModeStartScene;
+            if (start != null && AssetDatabase.GetAssetPath(start) != MenuScenePath)
+            {
+                Debug.LogError("[UI03] Play Mode başlangıç sahnesi farklı: " + AssetDatabase.GetAssetPath(start)
+                    + ". Başlangıç ayarı değiştirilmedi.");
+                return;
+            }
+            if (!OpenOrCreateMainMenu()) return;
+
+            var scene = SceneManager.GetActiveScene();
+            if (scene.path != MenuScenePath || SceneManager.sceneCount != 1)
+            {
+                Debug.LogError("[UI03] Demo tek etkin sahne olarak açılamadı. Play başlatılmadı.");
+                return;
+            }
+            var menu = scene.GetRootGameObjects()
+                .SelectMany(go => go.GetComponentsInChildren<UI03MainMenuDemo>())
+                .FirstOrDefault(m => m.enabled && m.gameObject.activeInHierarchy);
+            var doc = menu == null ? null : menu.GetComponent<UIDocument>();
+            if (doc == null || !doc.enabled || doc.panelSettings == null)
+            {
+                Debug.LogError("[UI03] Sahnedeki UI03MainMenuDemo ve UIDocument etkin olmalı. "
+                    + "UIDocument > Panel Settings alanını kontrol et. Sahnenin üzerine yazılmadı.");
+                return;
+            }
+            if (Resources.Load<StyleSheet>(IFTheme.ResourcePath) == null ||
+                Resources.Load<StyleSheet>(IFTheme.ScreensPath) == null)
+            {
+                Debug.LogError("[UI03] Resources/UI01 altında IFTheme.uss ve IFScreens.uss gerekli. "
+                    + "Console içindeki içe aktarma hatalarını kontrol et.");
+                return;
+            }
+            EditorApplication.isPlaying = true;
+        }
+
+        [MenuItem("Indie Founder 3D/UI-03/Create Main Menu Demo Scene")]
+        public static void CreateMainMenuDemoScene() => OpenOrCreateMainMenu();
+
+        static bool OpenOrCreateMainMenu()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
+            {
+                Debug.LogError("[UI03] Play modunu durdur ve derlemenin bitmesini bekle.");
+                return false;
+            }
+            if (SceneManager.sceneCount == 1 && SceneManager.GetActiveScene().path == MenuScenePath)
+                return true;
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return false;
+            if (File.Exists(MenuScenePath))
+            {
+                EditorSceneManager.OpenScene(MenuScenePath);
+                return true;
+            }
+            if (File.Exists(MenuScenePath + ".meta"))
+            {
+                Debug.LogError("[UI03] Sahne eksik ancak .meta mevcut. Önce yedeği kontrol et: " + MenuScenePath);
+                return false;
+            }
+            if ((File.Exists(PanelSettingsPath) || File.Exists(PanelSettingsPath + ".meta")) &&
+                AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelSettingsPath) == null)
+            {
+                Debug.LogError("[UI03] Panel ayarları okunamadı. Mevcut dosyalar korundu: " + PanelSettingsPath);
+                return false;
+            }
+            var settings = GetOrCreatePanelSettings();
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
             var go = new GameObject("UI03 Main Menu Demo");
             var doc = go.AddComponent<UIDocument>();
-            doc.panelSettings = GetOrCreatePanelSettings();
+            doc.panelSettings = settings;
             go.AddComponent<IFSafeArea>();
-            go.AddComponent<IndieFounder.UI01.Demo.UI03MainMenuDemo>();
+            go.AddComponent<UI03MainMenuDemo>();
             Directory.CreateDirectory(Path.GetDirectoryName(MenuScenePath));
-            EditorSceneManager.SaveScene(scene, MenuScenePath);
+            if (File.Exists(MenuScenePath) || !EditorSceneManager.SaveScene(scene, MenuScenePath))
+            {
+                Debug.LogError("[UI03] Demo sahnesi kaydedilemedi: " + MenuScenePath);
+                return false;
+            }
             Debug.Log("[UI03] Main menu demo scene created: " + MenuScenePath);
+            return true;
         }
 
         /// <summary>Audit helper for the existing HUD: lists Energy / Mood / Day-counter references in UXML, USS and C#

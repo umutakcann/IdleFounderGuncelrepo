@@ -8,6 +8,18 @@ Mighthawk Studios'un oyun geliştirme ve stüdyo yönetimi simülasyonu. Güncel
 
 **Entegrasyon durumu** — Hedef Unity 6.3 LTS. Burada özgün 3B sahne, karakter, `Packages/manifest.json` ve `ProjectSettings/ProjectVersion.txt` bulunmuyor. Bu aşamada depo, var olan Unity projesine eklenebilen bir arayüz paketi içeriyor. Unity Editor ve cihaz testleri bekliyor.
 
+### Unity'de ilk açılış
+
+Play düğmesi açık sahneyi çalıştırır. Boş sahnede arayüz kendiliğinden oluşmaz. UI paketinin kurulu olduğu projede şu adımları izleyin.
+
+1. Play modunu durdurun. Açık sahnelerinizi kaydedin ve derlemenin bitmesini bekleyin.
+2. Üst menüden **Indie Founder 3D → Play Main Menu Demo** seçin. Komut ilk çalıştırmada `Assets/IndieFounder/UI01/Scenes/UI03_MainMenuDemo.unity` sahnesini oluşturur. Sonraki çalıştırmalarda kayıtlı sahneyi açar. Başka bir başlangıç sahnesi atanmışsa o tercihi korur ve durur.
+3. **Game** sekmesinde **INDIE FOUNDER** başlığını ve **New Company** düğmesini kontrol edin. **New Company** örnek verilerle stüdyo arayüzüne geçer.
+
+Eski pakette **Indie Founder 3D → UI-03 → Create Main Menu Demo Scene** komutunu bir kez çalıştırıp Play'e basın. Sahne zaten varsa Project panelinden çift tıklayarak açın. Üst menü hiç görünmüyorsa projede `Assets/IndieFounder/UI01/Editor/UI01EditorTools.cs` dosyasının bulunduğunu doğrulayın. **Window → General → Console** içindeki ilk kırmızı hatayı kontrol edin.
+
+### Ek bilgiler
+
 - [Kurulum ve EditMode denetimi](Tools/Integration/README_TR.md) ilk kurulumdan önce proje sürümünü ve olası dosya çakışmalarını kontrol eder.
 - [Founder OS web demosu](Tools/Web/README_TR.md) örnek servisleri ve C# modellerini WebAssembly ile çalıştırır.
 - [Önceki tasarım ve test belgeleri](Docs) UI-01, UI-02 ve UI-03 sürümlerinin tarihsel kayıtlarıdır.
