@@ -53,8 +53,7 @@ namespace IndieFounder.UI01
         public static string Cash(long v)
         {
             string sign = v < 0 ? "-" : "";
-            long a = Math.Abs(v);
-            return sign + "$" + Grouped(a);
+            return sign + "$" + GroupedMagnitude(Math.Abs((decimal)v));
         }
 
         /// <summary>14,320 · 1.2M (chip width stays bounded).</summary>
@@ -64,17 +63,19 @@ namespace IndieFounder.UI01
 
         public static string Team(int count, int capacity) => Math.Max(0, count).ToString(Inv) + "/" + Math.Max(1, capacity).ToString(Inv);
 
-        public static string Grouped(long a)
+        public static string Grouped(long a) => GroupedMagnitude(a);
+
+        static string GroupedMagnitude(decimal a)
         {
             if (a < 1_000_000) return a.ToString("#,0", Inv);
-            if (a < 1_000_000_000) return Compact(a / 1_000_000d) + "M";
-            return Compact(a / 1_000_000_000d) + "B";
+            if (a < 1_000_000_000) return Compact(a / 1_000_000m) + "M";
+            return Compact(a / 1_000_000_000m) + "B";
         }
 
-        static string Compact(double x)
+        static string Compact(decimal x)
         {
             // 1.25M, 12.5M, 125M — three significant digits, truncated (never rounds up past what the player owns).
-            double t = x >= 100 ? Math.Floor(x) : x >= 10 ? Math.Floor(x * 10) / 10 : Math.Floor(x * 100) / 100;
+            decimal t = x >= 100 ? Math.Floor(x) : x >= 10 ? Math.Floor(x * 10) / 10 : Math.Floor(x * 100) / 100;
             return t.ToString(x >= 100 ? "0" : x >= 10 ? "0.#" : "0.##", Inv);
         }
 
@@ -122,6 +123,7 @@ namespace IndieFounder.UI01
         /// <summary>Raised once per changed resource. On the first push every resource is reported with delta 0.</summary>
         public event Action<ResourceChange> ResourceChanged;
         public ResourceSnapshot Current => _last;
+        public bool HasSnapshot => _has;
 
         /// <returns>number of resources that changed</returns>
         public int Push(ResourceSnapshot s)
@@ -150,7 +152,7 @@ namespace IndieFounder.UI01
         {
             switch (r)
             {
-                case HudResource.Cash: return b.Cash - a.Cash;
+                case HudResource.Cash: return (double)((decimal)b.Cash - a.Cash);
                 case HudResource.Reputation: return (b.Reputation ?? 0) - (a.Reputation ?? 0);
                 case HudResource.Fans: return (b.Fans ?? 0) - (a.Fans ?? 0);
                 case HudResource.Team: return b.TeamCount - a.TeamCount;

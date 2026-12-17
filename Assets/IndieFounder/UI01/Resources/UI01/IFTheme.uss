@@ -26,7 +26,7 @@
     --if-color-on-dark: #FFFFFF;
     --if-color-glass-translucent: rgba(42, 51, 82, 0.82);
     --if-color-scrim: rgba(11, 15, 26, 0.72);
-    --if-color-focus-ring: rgba(108, 92, 231, 0.9);
+    --if-color-focus-ring: #F8FAFC;
     --if-color-hover-overlay: rgba(255, 255, 255, 0.10);
     --if-color-pressed-overlay: rgba(0, 0, 0, 0.18);
 
@@ -107,9 +107,13 @@
 
 .if-btn:hover, .if-btn.is-hover { scale: 1.02 1.02; }
 .if-btn:active, .if-btn.is-pressed { scale: 0.97 0.97; }
-.if-btn:focus, .if-btn.is-focused { border-width: 3px; border-color: var(--if-color-focus-ring); }
 .if-btn.is-selected { border-width: 3px; border-color: var(--if-color-brand-purple); }
 .if-btn.is-error { border-width: 3px; border-color: var(--if-color-error-indicator); }
+.if-btn:focus, .if-btn.is-focused { border-width: 3px; border-color: var(--if-color-focus-ring); }
+.if-btn--primary:focus, .if-btn--primary.is-focused,
+.if-btn--success:focus, .if-btn--success.is-focused,
+.if-btn--warning:focus, .if-btn--warning.is-focused,
+.if-btn--gold:focus, .if-btn--gold.is-focused { border-color: var(--if-color-background); }
 /* Disabled/locked keep text contrast: neutral surface + secondary text instead of fading the CTA colour. */
 .if-btn.is-disabled, .if-btn:disabled, .if-btn.is-locked {
     background-color: var(--if-color-surface-secondary); color: var(--if-color-text-secondary); scale: 1 1;
@@ -143,6 +147,7 @@
 /* ---------- progress ---------- */
 .if-progress { height: 14px; border-radius: 7px; background-color: var(--if-color-neutral); overflow: hidden; }
 .if-progress__fill { height: 100%; border-radius: 7px; background-color: var(--if-color-success); }
+.if-progress--xp { background-color: var(--if-color-surface); }
 .if-progress--xp .if-progress__fill { background-color: var(--if-color-brand-purple); }
 .if-progress--warning .if-progress__fill { background-color: var(--if-color-warning); }
 
@@ -167,6 +172,7 @@
 .if-app-tile.is-selected .if-app-tile__label { color: var(--if-color-on-dark); }
 .if-app-tile:hover { background-color: var(--if-color-surface-secondary); }
 .if-app-tile.is-selected:hover { background-color: var(--if-color-brand-purple); }
+.if-app-tile:focus { border-width: 3px; border-color: var(--if-color-focus-ring); }
 .if-app-tile.is-locked, .if-app-tile.is-coming-soon { opacity: 1; }
 .if-app-tile.is-locked .if-app-tile__label, .if-app-tile.is-coming-soon .if-app-tile__label { color: var(--if-color-text-secondary); }
 .if-app-tile__status { font-size: 14px; color: var(--if-color-text-secondary); }

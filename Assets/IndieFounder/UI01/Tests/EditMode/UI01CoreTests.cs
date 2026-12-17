@@ -87,6 +87,19 @@ namespace IndieFounder.UI01.Tests
         }
 
         [Test]
+        public void XpTrackAndShopStars_UseContrastingTokens()
+        {
+            var theme = File.ReadAllText(FindRepoFile("Assets/IndieFounder/UI01/Resources/UI01/IFTheme.uss"));
+            var screens = File.ReadAllText(FindRepoFile("Assets/IndieFounder/UI01/Resources/UI01/IFScreens.uss"));
+            Assert.That(theme, Does.Match(@"\.if-progress--xp\s*\{[^}]*background-color:\s*var\(--if-color-surface\)"));
+            Assert.That(theme, Does.Match(@"\.if-progress--xp\s+\.if-progress__fill\s*\{[^}]*background-color:\s*var\(--if-color-brand-purple\)"));
+            Assert.That(ColorMath.Contrast(ColorTokens.BrandPurple, ColorTokens.Surface), Is.GreaterThanOrEqualTo(3.0));
+            Assert.That(screens, Does.Match(@"\.if-shop-card__stars\s*\{[^}]*color:\s*var\(--if-color-gold\)"));
+            Assert.That(screens, Does.Not.Contain(".if-shop-card__stars.if-tier-3"));
+            Assert.That(ColorMath.Contrast(ColorTokens.Gold, ColorTokens.Panel), Is.GreaterThanOrEqualTo(4.5));
+        }
+
+        [Test]
         public void UssVariables_MatchCSharpTokens()
         {
             var uss = File.ReadAllText(FindRepoFile("Assets/IndieFounder/UI01/Resources/UI01/IFTheme.uss"));
@@ -139,7 +152,21 @@ namespace IndieFounder.UI01.Tests
         [TestCase(1259999, "$1.25M")]   // truncates, never shows more than owned
         [TestCase(12500000, "$12.5M")]
         [TestCase(3400000000, "$3.4B")]
+        [TestCase(1_129_999L, "$1.12M")]
+        [TestCase(1_130_000L, "$1.13M")]
+        [TestCase(2_010_000_000L, "$2.01B")]
+        [TestCase(long.MinValue, "-$9223372036B")]
+        [TestCase(long.MaxValue, "$9223372036B")]
         public void Cash(long v, string expected) => Assert.That(HudFormat.Cash(v), Is.EqualTo(expected));
+
+        [Test]
+        public void SignedAmounts_HandleLowestLongAndZero()
+        {
+            Assert.That(UiFormat.Signed(long.MinValue), Is.EqualTo("-9,223,372,036,854,775,808"));
+            Assert.That(UiFormat.SignedCash(long.MinValue), Is.EqualTo("-$9,223,372,036,854,775,808"));
+            Assert.That(UiFormat.SignedCash(0), Is.EqualTo("$0"));
+            Assert.That(UiFormat.Signed(0), Is.EqualTo("0"));
+        }
 
         [Test]
         public void Fans_FormatsAndHandlesMissingSystem()
@@ -192,6 +219,21 @@ namespace IndieFounder.UI01.Tests
             Assert.That(p.Push(s), Is.EqualTo(4));
             Assert.That(p.Push(s), Is.EqualTo(0));
             Assert.That(events, Is.EqualTo(4));
+        }
+
+        [Test]
+        public void FirstSnapshotAndExtremeCashChanges_AreDetectable()
+        {
+            var p = new HudPresenter();
+            Assert.That(p.HasSnapshot, Is.False);
+            p.Push(new ResourceSnapshot(long.MinValue, null, null, 1, 1));
+            Assert.That(p.HasSnapshot, Is.True);
+            double delta = 0;
+            p.ResourceChanged += c => delta = c.Delta;
+            Assert.That(p.Push(new ResourceSnapshot(long.MaxValue, null, null, 1, 1)), Is.EqualTo(1));
+            Assert.That(delta, Is.GreaterThan(0));
+            Assert.That(p.Push(new ResourceSnapshot(long.MaxValue - 1, null, null, 1, 1)), Is.EqualTo(1));
+            Assert.That(delta, Is.EqualTo(-1));
         }
 
         [Test]
@@ -343,6 +385,16 @@ namespace IndieFounder.UI01.Tests
             Assert.That(i.Left + i.Right + i.Top + i.Bottom, Is.EqualTo(0));
             var j = SafeAreaMath.Compute(2532, 1170, 132, 63, 2532 - 264, 1170 - 63, 2f);
             Assert.That(j.Left, Is.EqualTo(66)); Assert.That(j.Bottom, Is.EqualTo(31.5f));
+        }
+
+        [Test]
+        public void ScaleWithScreenSize_PcUsesUnityToolkitLinearMatch()
+        {
+            float w = 1920f / 2532, h = 1080f / 1170;
+            Assert.That(SafeAreaMath.ScaleWithScreenSize(1920, 1080, 2532, 1170, 0.5f), Is.EqualTo((w + h) / 2).Within(1e-6));
+            Assert.That(SafeAreaMath.ScaleWithScreenSize(1920, 1080, 2532, 1170, -1), Is.EqualTo(w).Within(1e-6));
+            Assert.That(SafeAreaMath.ScaleWithScreenSize(1920, 1080, 2532, 1170, 2), Is.EqualTo(h).Within(1e-6));
+            Assert.That(SafeAreaMath.ScaleWithScreenSize(1920, 1080, 0, 0, 0.5f), Is.EqualTo(1f));
         }
 
         [Test]

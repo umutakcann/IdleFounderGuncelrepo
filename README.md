@@ -1,12 +1,31 @@
-# Indie Founder — UI-01 + UI-02 + UI-03 paketi
+# Indie Founder
 
-Mevcut Unity projesine (`Assets/IndieFounder/`) eklenecek bağımsız UI iş paketleri.
-Proje erişilemediği için bulut ortamında geliştirildi. **Unity'de derlenmedi.**
+Mighthawk Studios'un oyun geliştirme ve stüdyo yönetimi simülasyonu. Güncel çalışmalar bu deponun `main` dalında sürüyor.
 
-- UI-01: design tokens, bileşen kütüphanesi, Resource Bar, Founder OS navigasyonu → `Docs/UI01_*.md`
-- UI-02: ana HUD, Studio IDE, Shop, Game Released → `Docs/UI02_*.md`
-- Kurulum: `Docs/UI01_IMPLEMENTATION_LOG.md` → "Kurulum (PC'de)". UI-02 demo: menü `Indie Founder 3D/UI-02/Create Screens Demo Scene`
-- UI-03: Talent, Bank, Inbox, Company, Settings, ana menü → `Docs/UI03_*.md`
-- Unity dışı testler: `cd DotnetHarness && dotnet test UI01.Harness.csproj` (86 test)
-- Tip denetimi (Unity stub'larıyla): `cd DotnetHarness/StubCheck && dotnet build`
-- Sıradaki adım: `Docs/UI04_HANDOVER.md` (önce PC'de entegrasyon)
+## Unity arayüzü
+
+[Assets/IndieFounder/UI01](Assets/IndieFounder/UI01) altında Founder OS, ana menü, stüdyo, mağaza, yayın sonuçları ve şirket yönetimi için Unity UI Toolkit bileşenleri bulunur. UI-INT güncellemesi güvenli ekran alanını, kaynak çubuğunun veri bağlantısını ve demoların ortak oturumunu ekler. Demo verileri gerçek oyuncu kayıtlarından ayrıdır.
+
+**Entegrasyon durumu** — Hedef Unity 6.3 LTS. Burada özgün 3B sahne, karakter, `Packages/manifest.json` ve `ProjectSettings/ProjectVersion.txt` bulunmuyor. Bu aşamada depo, var olan Unity projesine eklenebilen bir arayüz paketi içeriyor. Unity Editor ve cihaz testleri bekliyor.
+
+- [Kurulum ve EditMode denetimi](Tools/Integration/README_TR.md) ilk kurulumdan önce proje sürümünü ve olası dosya çakışmalarını kontrol eder.
+- [Founder OS web demosu](Tools/Web/README_TR.md) örnek servisleri ve C# modellerini WebAssembly ile çalıştırır.
+- [Önceki tasarım ve test belgeleri](Docs) UI-01, UI-02 ve UI-03 sürümlerinin tarihsel kayıtlarıdır.
+
+## Depo geçmişi
+
+[Indie-Founder](https://github.com/umutakcann/Indie-Founder) deposunun ilk `main` sürümü `archive/indie-founder-main` dalında (`2ebeb1a`), UI-03 sürümü `claude/ui-01-03` dalında (`d245369`) korunur. Güncel `main` tüm bu geçmişi içerir.
+
+## Yerel doğrulama
+
+Depo kökünde .NET 8 SDK, Python 3.9+ ve Node.js 22.7+ ile çalıştırın. `StubCheck`, Unity API'lerini basitleştirilmiş tanımlarla denetler. Sonuçları Unity Editor testlerinden ayrı değerlendirin.
+
+```sh
+dotnet test DotnetHarness/UI01.Harness.csproj
+dotnet build DotnetHarness/StubCheck/StubCheck.csproj
+python3 -B -m unittest discover -s Tools/Discovery
+python3 -B -m unittest discover -s Tools/Integration
+dotnet publish Tools/Web/Web.csproj -c Release
+node Tools/Web/smoke.mjs Tools/Web/bin/Release/net8.0/publish/wwwroot
+node Tools/Web/denge.mjs Tools/Web/bin/Release/net8.0/publish/wwwroot
+```

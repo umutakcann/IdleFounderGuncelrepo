@@ -25,7 +25,11 @@ namespace IndieFounder.UI01
             _icon.AddToClassList("if-chip__icon");
             _value.AddToClassList("if-chip__value");
             _value.AddToClassList("if-text-mono");
-            Add(_icon); Add(_value);
+            var label = new Label(r.ToString());
+            label.AddToClassList("if-text-caption");
+            var numbers = new VisualElement();
+            numbers.Add(label); numbers.Add(_value);
+            Add(_icon); Add(numbers);
             _value.text = HudFormat.Unavailable;
         }
 
@@ -38,12 +42,17 @@ namespace IndieFounder.UI01
             EnableInClassList("is-unavailable", !c.Available);
             EnableInClassList("is-full", full);
             tooltip = c.Available ? null : "Not available yet";
+            StopFlash();
             if (!animate || c.Delta == 0) return;
-            // Brief up/down border flash: colour + the number itself change, so it is not colour-only.
-            RemoveFromClassList("is-up"); RemoveFromClassList("is-down");
             AddToClassList(c.Delta > 0 ? "is-up" : "is-down");
-            _flash?.Pause();
             _flash = schedule.Execute(() => { RemoveFromClassList("is-up"); RemoveFromClassList("is-down"); }).StartingIn(600);
+        }
+
+        internal void StopFlash()
+        {
+            _flash?.Pause();
+            _flash = null;
+            RemoveFromClassList("is-up"); RemoveFromClassList("is-down");
         }
     }
 
@@ -53,7 +62,16 @@ namespace IndieFounder.UI01
     {
         readonly Dictionary<HudResource, IFResourceChip> _chips = new Dictionary<HudResource, IFResourceChip>();
         HudPresenter _presenter;
-        public bool ReducedMotion { get; set; }
+        bool _reducedMotion;
+        public bool ReducedMotion
+        {
+            get => _reducedMotion;
+            set
+            {
+                _reducedMotion = value;
+                if (value) foreach (var c in _chips.Values) c.StopFlash();
+            }
+        }
         public IReadOnlyDictionary<HudResource, IFResourceChip> Chips => _chips;
 
         public IFResourceBar()
@@ -61,13 +79,34 @@ namespace IndieFounder.UI01
             name = "if-resource-bar";
             AddToClassList("if-resource-bar");
             foreach (var r in HudPresenter.Order) { var c = new IFResourceChip(r); _chips[r] = c; Add(c); }
+            RegisterCallback<AttachToPanelEvent>(_ =>
+            {
+                IFQuality.Changed -= UpdateMotion;
+                IFQuality.Changed += UpdateMotion;
+                UpdateMotion();
+            });
+            RegisterCallback<DetachFromPanelEvent>(_ => IFQuality.Changed -= UpdateMotion);
         }
+
+        void UpdateMotion() => ReducedMotion = IFQuality.ReducedMotion;
 
         public void Bind(HudPresenter p)
         {
             if (_presenter != null) _presenter.ResourceChanged -= OnChanged;
             _presenter = p;
             if (p != null) p.ResourceChanged += OnChanged;
+            foreach (var r in HudPresenter.Order)
+            {
+                if (p == null || !p.HasSnapshot)
+                    _chips[r].Set(new ResourceChange(r, HudFormat.Unavailable, 0, false), false);
+                else
+                    OnChanged(new ResourceChange(r, HudFormat.Format(r, p.Current), 0, HudPresenter.IsAvailable(r, p.Current)));
+            }
+        }
+
+        internal void Unbind(HudPresenter presenter)
+        {
+            if (_presenter == presenter) Bind(null);
         }
 
         void OnChanged(ResourceChange c)
@@ -75,6 +114,7 @@ namespace IndieFounder.UI01
             var s = _presenter.Current;
             bool full = c.Resource == HudResource.Team && s.TeamCount >= s.TeamCapacity;
             _chips[c.Resource].Set(c, animate: !ReducedMotion, full: full);
+            _chips[c.Resource].tooltip = HudFormat.AccessibleLabel(c.Resource, s);
         }
     }
 
@@ -102,9 +142,11 @@ namespace IndieFounder.UI01
             _status.AddToClassList("if-app-tile__status");
             Add(_icon); Add(_label); Add(_status); Add(Badge);
             Refresh(d, false);
-            RegisterCallback<ClickEvent>(_ => Tapped?.Invoke(App));
-            RegisterCallback<NavigationSubmitEvent>(_ => Tapped?.Invoke(App));
+            RegisterCallback<ClickEvent>(_ => Activate());
+            RegisterCallback<NavigationSubmitEvent>(_ => Activate());
         }
+
+        public void Activate() => Tapped?.Invoke(App);
 
         public void SetIcon(Texture2D t) { if (t != null) _icon.style.backgroundImage = new StyleBackground(t); }
 
@@ -135,17 +177,24 @@ namespace IndieFounder.UI01
         public void Bind(FounderNavigation nav)
         {
             if (_nav != null) _nav.Changed -= OnNavChanged;
+            foreach (var old in _tiles.Values) old.Tapped -= OnTileTapped;
             Clear(); _tiles.Clear();
             _nav = nav;
             if (nav == null) return;
             foreach (var d in nav.DockApps)
             {
                 var t = new IFAppTile(d);
-                t.Tapped += a => TileResult?.Invoke(a, _nav.Toggle(a));
+                t.Tapped += OnTileTapped;
                 _tiles[d.App] = t; Add(t);
             }
             nav.Changed += OnNavChanged;
             RefreshAll();
+        }
+
+        void OnTileTapped(FounderApp app)
+        {
+            var result = _nav.Toggle(app);
+            TileResult?.Invoke(app, result);
         }
 
         void OnNavChanged(FounderApp? prev, FounderApp? cur) => RefreshAll();

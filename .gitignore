@@ -4,3 +4,33 @@ DotnetHarness/TestResults/
 *.zip
 DotnetHarness/StubCheck/bin/
 DotnetHarness/StubCheck/obj/
+
+Tools/Web/bin/
+Tools/Web/obj/
+__pycache__/
+
+# Yerel Unity ve geliştirme çıktıları
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+.vs/
+.idea/
+node_modules/
+*.user
+*.csproj.user
+
+# Yerel erişim ve imzalama bilgileri
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.mobileprovision

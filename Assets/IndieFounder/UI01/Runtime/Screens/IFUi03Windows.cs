@@ -190,8 +190,6 @@ namespace IndieFounder.UI01
     }
 
     // ---------------------------------------------------------------- Company
-    public interface ICompanySource { CompanyOverview Read(); }
-
     public sealed class IFCompanyWindow : IFWindow
     {
         readonly ICompanySource _src; readonly VisualElement _rows = new VisualElement();

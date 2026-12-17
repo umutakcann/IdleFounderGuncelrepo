@@ -29,6 +29,54 @@ namespace IndieFounder.UI01.Tests
         }
 
         [Test]
+        public void ResourceBar_RebindsToExistingSnapshot_WithoutOldSourceUpdates()
+        {
+            var bar = new IFResourceBar();
+            var old = new HudPresenter();
+            old.Push(new ResourceSnapshot(10, 80, 3, 2, 2));
+            bar.Bind(old);
+            Assert.That(bar.Chips[HudResource.Team].ClassListContains("is-full"), Is.True);
+            var current = new HudPresenter();
+            current.Push(new ResourceSnapshot(50, null, 11, 1, 2));
+            bar.Bind(current);
+            old.Push(new ResourceSnapshot(100, 90, 4, 2, 2));
+            Assert.That(bar.Chips[HudResource.Cash].ValueText, Is.EqualTo("$50"));
+            Assert.That(bar.Chips[HudResource.Reputation].ValueText, Is.EqualTo("—"));
+            Assert.That(bar.Chips[HudResource.Team].ClassListContains("is-full"), Is.False);
+            Assert.That(bar.Chips[HudResource.Team].tooltip, Is.EqualTo("Team 1 of 2"));
+            bar.Bind(null);
+            current.Push(new ResourceSnapshot(60, 1, 1, 1, 2));
+            Assert.That(bar.Chips.Values.All(c => c.ValueText == "—"), Is.True);
+        }
+
+        [Test]
+        public void ResourceBar_ReducedMotionStopsCurrentAndFutureFlashes()
+        {
+            var bar = new IFResourceBar(); var p = new HudPresenter(); bar.Bind(p);
+            var chip = bar.Chips[HudResource.Cash];
+            p.Push(new ResourceSnapshot(10, 20, 30, 1, 2));
+            p.Push(new ResourceSnapshot(20, 20, 30, 1, 2));
+            Assert.That(chip.ClassListContains("is-up"), Is.True);
+            bar.ReducedMotion = true;
+            Assert.That(chip.ClassListContains("is-up"), Is.False);
+            p.Push(new ResourceSnapshot(5, 20, 30, 1, 2));
+            Assert.That(chip.ClassListContains("is-down"), Is.False);
+            Assert.That(chip.ValueText, Is.EqualTo("$5"));
+        }
+
+        [Test]
+        public void SafeArea_ResolvesTheCurrentViewAfterMenuToHudSwitch()
+        {
+            var root = new VisualElement();
+            var menu = new IFMainMenu();
+            root.Add(menu);
+            Assert.That(IFSafeArea.ResolveContainer(root, "if-safe-area"), Is.SameAs(menu));
+            root.Clear();
+            root.Add(new IFMainHud());
+            Assert.That(IFSafeArea.ResolveContainer(root, "if-safe-area").name, Is.EqualTo("if-safe-area"));
+        }
+
+        [Test]
         public void Gallery_ContainsNoEnergyMoodOrDayElements()
         {
             var root = new VisualElement();
@@ -45,6 +93,24 @@ namespace IndieFounder.UI01.Tests
             IFComponentGallery.Build(root);
             var dock = root.Q<IFDock>();
             Assert.That(dock.Query<Label>().ToList().Any(l => l.text.Contains("$")), Is.False, "dock must not repeat Cash");
+        }
+
+        [Test]
+        public void Dock_ToggleDoesNotRequireAListener_AndRebindingRetiresOldTiles()
+        {
+            var dock = new IFDock();
+            var first = FounderNavigation.CreateDefault();
+            dock.Bind(first);
+            var old = dock.Tiles[FounderApp.Shop];
+            old.Activate();
+            Assert.That(first.OpenApp, Is.EqualTo(FounderApp.Shop));
+            var second = FounderNavigation.CreateDefault();
+            dock.Bind(second);
+            old.Activate();
+            Assert.That(first.OpenApp, Is.EqualTo(FounderApp.Shop));
+            Assert.That(second.OpenApp, Is.Null);
+            dock.Tiles[FounderApp.Shop].Activate();
+            Assert.That(second.OpenApp, Is.EqualTo(FounderApp.Shop));
         }
 
         [Test]

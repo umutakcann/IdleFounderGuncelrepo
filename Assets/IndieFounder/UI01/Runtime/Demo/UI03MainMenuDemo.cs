@@ -19,10 +19,10 @@ namespace IndieFounder.UI01.Demo
             IFTheme.Apply(root);
             var menu = new IFMainMenu();
             root.Add(menu);
-            menu.SetSave(new SaveSummary("Hawk Games Studio", 12500, 3));
-            void OpenHud() { root.Clear(); UI02DemoScreen.Build(root); }
-            menu.ContinueClicked += OpenHud;
-            menu.NewCompanyButton.Activated += OpenHud;
+            menu.SetSave(new SaveSummary("Mighthawk Studios", 12500, 3));
+            void OpenHud(bool resume) { root.Clear(); UI02DemoScreen.Build(root, resumeExample: resume); }
+            menu.ContinueClicked += () => OpenHud(true);
+            menu.NewCompanyButton.Activated += () => OpenHud(false);
             var settings = new IFSettingsWindow("Indie Founder UI demo") { ThemeRoot = () => root };
             settings.style.position = Position.Absolute; settings.style.left = 600; settings.style.top = 120; settings.style.width = 1100; settings.style.height = 700;
             settings.style.display = DisplayStyle.None;

@@ -12,9 +12,9 @@ namespace IndieFounder.UI01
         static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
         /// <summary>Signed grouped number: +3,420 · -150 · 0</summary>
-        public static string Signed(long v) => (v > 0 ? "+" : v < 0 ? "-" : "") + Math.Abs(v).ToString("#,0", Inv);
+        public static string Signed(long v) => v.ToString("+#,0;-#,0;0", Inv);
 
-        public static string SignedCash(long v) => (v > 0 ? "+" : v < 0 ? "-" : "") + "$" + Math.Abs(v).ToString("#,0", Inv);
+        public static string SignedCash(long v) => v.ToString("+$#,0;-$#,0;$0", Inv);
 
         /// <summary>Duration of in-game work, e.g. "45s", "12m", "2h 18m", "3d 4h". This is a duration, not a calendar/day counter.</summary>
         public static string Duration(double seconds)

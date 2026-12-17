@@ -108,11 +108,13 @@ namespace IndieFounder.UI01
         }
         static float Clamp(float v) => v < 0 ? 0 : v;
 
-        /// <summary>Scale factor for "scale with screen size" at the given match (0 = width, 1 = height), as UI Toolkit does it.</summary>
+        /// <summary>Pixels per panel unit at PanelSettings.scale = 1. UI Toolkit 6000.3 uses a linear match of the two ratios.</summary>
         public static float ScaleWithScreenSize(float screenW, float screenH, float refW, float refH, float match)
         {
-            double lw = Math.Log(screenW / refW, 2), lh = Math.Log(screenH / refH, 2);
-            return (float)Math.Pow(2, lw + (lh - lw) * match);
+            if (refW <= 0 || refH <= 0) return 1f;
+            float w = screenW / refW, h = screenH / refH;
+            float scale = w + (h - w) * Math.Min(1f, Math.Max(0f, match));
+            return scale > 0 ? scale : 1f;
         }
     }
 }

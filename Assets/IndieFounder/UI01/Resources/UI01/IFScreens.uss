@@ -17,7 +17,8 @@
 
 /* ---------- HUD layout ---------- */
 .if-hud { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
-.if-hud__safe { flex-grow: 1; padding: var(--if-space-4) var(--if-space-6); }
+/* IFSafeArea owns padding. Keep the design gutters independent of device insets. */
+.if-hud__safe { flex-grow: 1; margin: var(--if-space-4) var(--if-space-6); }
 .if-hud__top { flex-direction: row; justify-content: space-between; align-items: flex-start; }
 .if-hud__top-right { flex-direction: row; align-items: center; }
 .if-hud__middle { flex-grow: 1; flex-direction: row; margin: var(--if-space-4) 0; }
@@ -81,11 +82,10 @@
 .if-shop__grid { flex-direction: row; flex-wrap: wrap; }
 .if-shop-card { width: 230px; margin: 0 var(--if-space-3) var(--if-space-3) 0; padding: var(--if-space-3); border-width: 2px; border-color: var(--if-color-panel); }
 .if-shop-card.is-selected { border-color: var(--if-color-primary-cta); }
-.if-shop-card:focus { border-color: var(--if-color-brand-purple); }
+.if-shop-card:focus { border-color: var(--if-color-focus-ring); }
 .if-shop-card__thumb { height: 120px; border-radius: var(--if-radius-chip); background-color: var(--if-color-surface-secondary); margin-bottom: var(--if-space-2); }
 .if-shop-card__name { -unity-font-definition: url("/Assets/IndieFounder/UI01/Fonts/Inter-SemiBold.ttf"); }
 .if-shop-card__stars { color: var(--if-color-gold); font-size: var(--if-font-caption); }
-.if-shop-card__stars.if-tier-3 { color: var(--if-color-brand-purple); }
 .if-shop-card__price {
     margin-top: var(--if-space-2); align-self: stretch; -unity-text-align: middle-center;
     background-color: var(--if-color-primary-cta); color: var(--if-color-on-light);
@@ -169,8 +169,8 @@
 .if-toggle:checked .unity-toggle__checkmark { background-color: var(--if-color-brand-purple); border-color: var(--if-color-brand-purple); }
 
 /* Main menu */
-.if-menu { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: var(--if-color-background); padding: var(--if-space-8); justify-content: center; }
-.if-menu__col { width: 720px; align-items: stretch; }
+.if-menu { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: var(--if-color-background); justify-content: center; }
+.if-menu__col { width: 720px; margin: var(--if-space-8); align-items: stretch; }
 .if-menu__logo { align-self: center; width: 140px; height: 140px; margin: 0 0 var(--if-space-4) 0; }
 .if-menu__title { -unity-text-align: middle-center; font-size: 96px; color: var(--if-color-text-primary); -unity-font-definition: url("/Assets/IndieFounder/UI01/Fonts/Inter-Bold.ttf"); }
 .if-menu__title--accent { color: var(--if-color-primary-cta); margin-top: -24px; }

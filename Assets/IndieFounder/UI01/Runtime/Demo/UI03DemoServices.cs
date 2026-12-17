@@ -45,11 +45,7 @@ namespace IndieFounder.UI01.Demo
         public DemoBank(DemoWallet w)
         {
             _w = w;
-            Add("Starting capital", "Investment", 15000);
-            Add("Dev Desk", "Office", -2000);
-            Add("Office Plant", "Office", -300);
-            Add("Salaries", "Team", -2400);
-            Add("Pixel Valley pre-orders", "Sales", 2200);
+            Add("Starting capital", "Investment", w.Cash);
         }
         public void Add(string label, string cat, long amount) => _entries.Add(new LedgerEntry(++_n, label, cat, amount));
         public long Cash => _w.Cash;
@@ -61,11 +57,18 @@ namespace IndieFounder.UI01.Demo
         readonly List<InboxMessage> _ms = new List<InboxMessage>
         {
             new InboxMessage { Id = "m1", From = "Mentor", Subject = "Welcome to Founder OS", Body = "Open the Studio IDE to plan your first game. The Shop has furniture that speeds up development.", Order = 1, Kind = MessageKind.Info, Read = true },
-            new InboxMessage { Id = "m2", From = "GameZine", Subject = "Review request: Pixel Valley", Body = "We'd love to review Pixel Valley once it is released. Send us a build when it's ready!", Order = 2, Kind = MessageKind.Review },
-            new InboxMessage { Id = "m3", From = "Landlord", Subject = "Bigger office available", Body = "The room next door is free. Expanding your office lets you hire more people.", Order = 3, Kind = MessageKind.Offer },
+            new InboxMessage { Id = "m2", From = "GameZine", Subject = "Market watch", Body = "Players want a farming simulation or a space puzzle. Match a trend for extra sales.", Order = 2, Kind = MessageKind.Review },
+            new InboxMessage { Id = "m3", From = "Landlord", Subject = "Studio tip", Body = "Staff and upgraded desks help your next launch. Keep at least $1,000 for a game.", Order = 3, Kind = MessageKind.Offer },
         };
         public IReadOnlyList<InboxMessage> Messages => _ms;
         public event Action Changed;
+        internal void AddReview(int number, ReleaseResult result)
+        {
+            _ms.Add(new InboxMessage { Id = "review-" + number, From = "GameZine", Kind = MessageKind.Review,
+                Subject = result.GameName, Body = result.ReviewText + " / 10. " + MentorLines.ForRelease(result),
+                Order = _ms.Count + 1 });
+            Changed?.Invoke();
+        }
         public void MarkRead(string id) { var m = _ms.FirstOrDefault(x => x.Id == id); if (m != null && !m.Read) { m.Read = true; Changed?.Invoke(); } }
     }
 
@@ -74,6 +77,6 @@ namespace IndieFounder.UI01.Demo
         readonly DemoWallet _w;
         public DemoCompany(DemoWallet w) { _w = w; }
         public int GamesReleased; public float? BestReview; public long LifetimeRevenue;
-        public CompanyOverview Read() => new CompanyOverview("Mighthawk Studios (Demo)", 4, GamesReleased, BestReview, LifetimeRevenue, _w.Hud.Read());
+        public CompanyOverview Read() => new CompanyOverview(_w.StudioName, _w.Level, GamesReleased, BestReview, LifetimeRevenue, _w.Hud.Read());
     }
 }

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <OutputType>Exe</OutputType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <WasmMainJSPath>main.js</WasmMainJSPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/IndieFounder/UI01/Runtime/UIDataSources.cs" />
+    <Compile Include="../../Assets/IndieFounder/UI01/Runtime/Demo/UI02DemoServices.cs" />
+    <Compile Include="../../Assets/IndieFounder/UI01/Runtime/Demo/UI03DemoServices.cs" />
+    <Compile Include="../../Assets/IndieFounder/UI01/Runtime/Demo/DemoSession.cs" />
+    <Compile Include="../../Assets/IndieFounder/UI01/Core/**/*.cs" />
+  </ItemGroup>
+</Project>

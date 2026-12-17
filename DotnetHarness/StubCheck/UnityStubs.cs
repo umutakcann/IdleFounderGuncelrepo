@@ -10,7 +10,7 @@ namespace UnityEngine {
   public struct Rect { public float x,y,width,height; public Vector2 center=>new Vector2(x+width/2,y+height/2); public static bool operator ==(Rect a,Rect b)=>a.x==b.x&&a.y==b.y&&a.width==b.width&&a.height==b.height; public static bool operator !=(Rect a,Rect b)=>!(a==b); public override bool Equals(object o)=>o is Rect r&&r==this; public override int GetHashCode()=>0; }
   public class Object { public string name; } public class ScriptableObject : Object { public static T CreateInstance<T>() where T: ScriptableObject, new() => new T(); }
   public class Texture2D : Object {} public class Component : Object { public GameObject gameObject; public T GetComponent<T>() => default; }
-  public class Behaviour : Component {} public class MonoBehaviour : Behaviour {}
+  public class Behaviour : Component { public bool isActiveAndEnabled { get; } } public class MonoBehaviour : Behaviour {}
   public class GameObject : Object { public GameObject(string n=null){} public T AddComponent<T>() where T: Component, new() => new T(); }
   public static class Mathf { public const float PI=3.14159265f; public static float Min(float a,float b)=>Math.Min(a,b); public static float Clamp01(float v)=>v<0?0:v>1?1:v; public static float Cos(float f)=>(float)Math.Cos(f); public static float Sin(float f)=>(float)Math.Sin(f); }
   public static class Screen { public static Rect safeArea; public static int width, height; }
