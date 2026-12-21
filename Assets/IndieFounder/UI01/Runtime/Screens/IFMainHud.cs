@@ -27,6 +27,7 @@ namespace IndieFounder.UI01
             AddToClassList("if-panel"); AddToClassList("if-window");
             var header = new VisualElement(); header.AddToClassList("if-window__header");
             _icon.AddToClassList("if-window__icon"); if (iconKey != null) _icon.AddToClassList("if-icon--" + iconKey);
+            if (iconKey != null) IFVectorIcon.Attach(_icon, IFVectorIcon.FromKey(iconKey), 42);
             var titles = new VisualElement(); titles.AddToClassList("if-window__titles");
             _title.AddToClassList("if-text-h2"); _subtitle.AddToClassList("if-text-body-small"); _subtitle.AddToClassList("if-text-secondary");
             titles.Add(_title); titles.Add(_subtitle);
@@ -52,6 +53,7 @@ namespace IndieFounder.UI01
         {
             name = "if-brand-card"; AddToClassList("if-panel"); AddToClassList("if-brand");
             var logo = new VisualElement(); logo.AddToClassList("if-brand__logo");
+            IFVectorIcon.Attach(logo, IFVectorIcon.Shape.Hawk, 62);
             var col = new VisualElement(); col.AddToClassList("if-brand__col");
             var title = new Label("Indie Founder"); title.AddToClassList("if-text-h3");
             _name.AddToClassList("if-text-body-small"); _name.AddToClassList("if-text-secondary");

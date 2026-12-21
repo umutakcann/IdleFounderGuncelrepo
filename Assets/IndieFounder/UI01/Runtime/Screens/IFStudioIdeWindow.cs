@@ -13,6 +13,8 @@ namespace IndieFounder.UI01
         readonly GamePlanDraft _draft = new GamePlanDraft();
         readonly TextField _name = new TextField("Game Name *");
         readonly Label _counter = new Label();
+        readonly Label _market = new Label();
+        readonly Func<GamePlanDraft, string> _forecast;
         readonly DropdownField _genre, _topic, _platform, _size;
         readonly Slider _budget;
         readonly Label _budgetValue = new Label(), _time = new Label(), _review = new Label(), _issue = new Label();
@@ -21,21 +23,25 @@ namespace IndieFounder.UI01
         public PlanIssue CurrentIssue { get; private set; }
         public GamePlanDraft Draft => _draft;
 
-        public IFStudioIdeWindow(IStudioIdeService svc) : base("Studio IDE", "Create, plan and manage your games.", "code")
+        public IFStudioIdeWindow(IStudioIdeService svc, Func<GamePlanDraft, string> forecast = null) : base("Studio IDE", "Create, plan and manage your games.", "code")
         {
             _svc = svc ?? throw new ArgumentNullException(nameof(svc));
             AddToClassList("if-ide");
             var split = new VisualElement(); split.AddToClassList("if-ide__split");
 
-            // Sidebar: only "New Game" is implemented in UI-02; the rest are visibly marked, not faked.
+            _forecast = forecast;
             var side = new VisualElement(); side.AddToClassList("if-ide__side");
-            var newGame = new IFButton("+  New Game", ButtonVariant.Secondary) { State = ControlState.Selected };
-            side.Add(newGame);
-            foreach (var n in new[] { "My Games", "Game Stats", "Assets", "Tools", "Templates" })
+            side.Add(UiBits.L("Studio forecast", "if-text-h3"));
+            _market.AddToClassList("if-text-body");
+            _market.style.whiteSpace = WhiteSpace.Normal;
+            _market.style.marginTop = 20;
+            side.Add(_market);
+            if (forecast != null)
             {
-                var item = new IFButton(n, ButtonVariant.Tertiary) { State = ControlState.Locked };
-                item.AddToClassList("if-ide__side-item"); item.tooltip = "Coming soon";
-                side.Add(item);
+                var note = UiBits.L("PC favours simulations and RPGs. Mobile grows your audience. Avoid repeating the same genre and topic.", "if-text-caption");
+                note.style.whiteSpace = WhiteSpace.Normal;
+                note.style.marginTop = 20;
+                side.Add(note);
             }
 
             var form = new VisualElement(); form.AddToClassList("if-card"); form.AddToClassList("if-ide__form");
@@ -104,8 +110,25 @@ namespace IndieFounder.UI01
             Refresh();
         }
 
+        // Label changes reflect tech unlocks; stable option ids preserve the draft.
+        static void SyncLocks(DropdownField field, IReadOnlyList<Option> options, string selected)
+        {
+            if (options == null || field.choices.Count != options.Count) return;
+            for (int i = 0; i < options.Count; i++)
+            {
+                var o = options[i];
+                string label = o.Locked ? o.Label + " · " + (o.LockReason ?? "Locked") : o.Label;
+                if (field.choices[i] == label) continue;
+                field.choices[i] = label;
+                if (o.Id == selected) field.SetValueWithoutNotify(label);
+            }
+        }
+
         public void Refresh()
         {
+            SyncLocks(_genre, _svc.Genres, _draft.GenreId);
+            SyncLocks(_size, _svc.Sizes, _draft.SizeId);
+            _market.text = _forecast == null ? "Cash " + HudFormat.Cash(_svc.Cash) : _forecast(_draft);
             _counter.text = _draft.NameCounter;
             _budgetValue.text = HudFormat.Cash(_draft.Budget);
             var est = _svc.Estimate(_draft);

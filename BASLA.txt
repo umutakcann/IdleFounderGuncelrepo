@@ -1,0 +1,18 @@
+INDIE FOUNDER     •     Mighthawk Studios
+
+Tarayıcıda oyna
+https://indie-founder-studio-play.cgaler803.chatgpt.site/
+
+Unity'de dene
+1. ZIP'i yeni ve boş bir klasöre çıkar. Eski projene kopyalama.
+2. Unity Hub > Projects > Add > Add project from disk yoluyla BU DOSYANIN
+   bulunduğu klasörü seç. Assets, Packages ve ProjectSettings yan yana olmalı.
+3. Unity 6.3 LTS (6000.3.31f1) ile aç ve ilk derlemenin bitmesini bekle.
+4. Üst menüden Indie Founder 3D > Play Main Menu Demo komutunu çalıştır.
+5. Game sekmesinde New Company'ye bas. Kayıtlı kariyerin varsa Continue'u kullan.
+
+UI-01 ve UI-02 oluşturman gerekmez. Build And Run ilk deneme için gerekmez.
+3D ofis Game sekmesinde Play sırasında kurulur. Karakter henüz yok.
+Web ve Unity demolarının mekanikleri ve kayıtları birbirinden bağımsızdır.
+
+Yeni başlangıç projesi için ilk açılış bilgileri README.md içinde.

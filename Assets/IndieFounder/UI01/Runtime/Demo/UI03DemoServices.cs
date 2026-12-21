@@ -32,9 +32,12 @@ namespace IndieFounder.UI01.Demo
             if (c == null) return "Candidate not found.";
             var b = TalentRules.CanHire(c, _employees.Count, TeamCapacity, _w.Cash);
             if (b != HireBlock.None) return TalentRules.Reason(b, c, _w.Cash);
+            if (_w.Cash - c.HireCost < _w.Reserve) return "Keep $1,000 for a new game.";
             _w.Cash -= c.HireCost; _candidates.Remove(c);
             _employees.Add(new Employee { Id = c.Id, Name = c.Name, Role = c.Role, Skill = c.Skill });
-            _w.Team = _employees.Count; _bank.Add("Hired " + c.Name, "Team", -c.HireCost); _w.Changed();
+            _w.Team = _employees.Count; _bank.Add("Hired " + c.Name, "Team", -c.HireCost);
+            _w.Record?.Invoke("hire:" + id);
+            _w.Changed();
             return null;
         }
     }
@@ -69,7 +72,15 @@ namespace IndieFounder.UI01.Demo
                 Order = _ms.Count + 1 });
             Changed?.Invoke();
         }
-        public void MarkRead(string id) { var m = _ms.FirstOrDefault(x => x.Id == id); if (m != null && !m.Read) { m.Read = true; Changed?.Invoke(); } }
+        internal Action<string> Record;
+        public void MarkRead(string id)
+        {
+            var m = _ms.FirstOrDefault(x => x.Id == id);
+            if (m == null || m.Read) return;
+            m.Read = true;
+            Record?.Invoke("read:" + id);
+            Changed?.Invoke();
+        }
     }
 
     public sealed class DemoCompany : ICompanySource

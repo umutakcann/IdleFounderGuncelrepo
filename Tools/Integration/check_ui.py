@@ -25,6 +25,9 @@ REQUIRED = {
     "Resources/UI01/IFTheme.uss", "Resources/UI01/IFScreens.uss",
     "Fonts/Inter-Regular.ttf", "Fonts/IBMPlexMono-Regular.ttf",
     "Fonts/OFL_Inter.txt", "Fonts/OFL_IBMPlexMono.txt",
+    "Runtime/Demo/DemoWorkshop.cs", "Runtime/Demo/DemoCareerLog.cs",
+    "Runtime/Demo/IFOfficeView.cs", "Runtime/Demo/IFWorkshopWindow.cs",
+    "Runtime/Demo/UI03MainMenuDemo.cs", "Runtime/Demo/UI02DemoScreen.cs",
     "Runtime/Screens/IFMainHud.cs", "Core/HudModel.cs", "Editor/UI01EditorTools.cs",
 }
 

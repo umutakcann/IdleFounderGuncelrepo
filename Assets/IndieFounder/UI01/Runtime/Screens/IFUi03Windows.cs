@@ -61,6 +61,7 @@ namespace IndieFounder.UI01
             {
                 var card = new VisualElement(); card.AddToClassList("if-card"); card.AddToClassList("if-candidate"); card.name = "candidate-" + c.Id;
                 var avatar = new VisualElement(); avatar.AddToClassList("if-candidate__avatar");
+                IFVectorIcon.Attach(avatar, IFVectorIcon.Shape.User, 48);
                 var info = new VisualElement(); info.style.flexGrow = 1;
                 info.Add(UiBits.L(c.Name, "if-text-body", "if-candidate__name"));
                 info.Add(UiBits.L(c.Role + " · " + c.SalaryText, "if-text-caption"));
@@ -240,7 +241,7 @@ namespace IndieFounder.UI01
     public partial class IFMainMenu : VisualElement
     {
         readonly VisualElement _continue = new VisualElement();
-        readonly Label _studio = new Label(), _info = new Label();
+        readonly Label _studio = new Label(), _info = new Label(), _action = UiBits.L("Continue", "if-text-h2");
         public readonly IFButton NewCompanyButton = new IFButton("+  New Company", ButtonVariant.Primary);
         public readonly IFButton SettingsButton = new IFButton("Settings", ButtonVariant.Tertiary);
         public event Action ContinueClicked;
@@ -250,15 +251,15 @@ namespace IndieFounder.UI01
             name = "if-main-menu"; AddToClassList("if-menu");
             var col = new VisualElement(); col.AddToClassList("if-menu__col");
             var logo = new VisualElement(); logo.AddToClassList("if-brand__logo"); logo.AddToClassList("if-menu__logo");
+            IFVectorIcon.Attach(logo, IFVectorIcon.Shape.Hawk, 92);
             col.Add(logo);
             col.Add(UiBits.L("INDIE", "if-menu__title"));
             col.Add(UiBits.L("FOUNDER", "if-menu__title", "if-menu__title--accent"));
             col.Add(UiBits.L("Mighthawk Studios", "if-text-body", "if-text-secondary", "if-menu__studio"));
             _continue.AddToClassList("if-menu__continue"); _continue.focusable = true; _continue.name = "menu-continue";
-            var cTitle = UiBits.L("Continue", "if-text-h2");
             _studio.AddToClassList("if-text-body"); _studio.AddToClassList("if-text-secondary");
             _info.AddToClassList("if-text-body"); _info.AddToClassList("if-text-mono");
-            _continue.Add(cTitle); _continue.Add(_studio); _continue.Add(_info);
+            _continue.Add(_action); _continue.Add(_studio); _continue.Add(_info);
             _continue.RegisterCallback<ClickEvent>(_ => ContinueClicked?.Invoke());
             _continue.RegisterCallback<NavigationSubmitEvent>(_ => ContinueClicked?.Invoke());
             NewCompanyButton.AddToClassList("if-menu__btn"); SettingsButton.AddToClassList("if-menu__btn");
@@ -267,8 +268,9 @@ namespace IndieFounder.UI01
             SetSave(null);
         }
 
-        public void SetSave(SaveSummary? s)
+        public void SetSave(SaveSummary? s, bool sample = false)
         {
+            _action.text = sample ? "Try sample career" : "Continue";
             _continue.style.display = s.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
             if (!s.HasValue) return;
             _studio.text = s.Value.StudioName; _info.text = s.Value.InfoLine;

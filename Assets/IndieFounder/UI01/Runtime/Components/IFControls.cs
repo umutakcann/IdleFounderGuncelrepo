@@ -138,6 +138,7 @@ namespace IndieFounder.UI01
         {
             AddToClassList("if-mentor");
             _avatar.AddToClassList("if-mentor__avatar");
+            IFVectorIcon.Attach(_avatar, IFVectorIcon.Shape.Message, 50);
             var bubble = new VisualElement(); bubble.AddToClassList("if-mentor__bubble");
             _tag.AddToClassList("if-mentor__tag");
             _message.AddToClassList("if-text-body");
@@ -147,6 +148,6 @@ namespace IndieFounder.UI01
             // The bubble must never block office interaction behind it except on itself.
             pickingMode = PickingMode.Ignore;
         }
-        public void SetAvatar(Texture2D t) => _avatar.style.backgroundImage = new StyleBackground(t);
+        public void SetAvatar(Texture2D t) { _avatar.Clear(); _avatar.style.backgroundImage = new StyleBackground(t); }
     }
 }

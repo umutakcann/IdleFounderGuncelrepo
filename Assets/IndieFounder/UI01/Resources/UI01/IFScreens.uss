@@ -182,3 +182,12 @@
 }
 .if-menu__continue:hover, .if-menu__continue:focus { background-color: var(--if-color-surface-secondary); }
 .if-menu__btn { min-height: 96px; font-size: var(--if-font-h3); margin: var(--if-space-2) 0; }
+
+/* Keep the opaque fallback when a scene has no active camera. */
+.if-menu--preview { background-color: transparent; }
+.if-menu--preview .if-menu__col {
+    background-color: var(--if-color-menu-glass);
+    border-color: var(--if-color-neutral); border-width: 2px;
+    border-radius: var(--if-radius-panel); padding: var(--if-space-6);
+}
+.if-quality-low .if-menu--preview .if-menu__col { background-color: var(--if-color-background); }

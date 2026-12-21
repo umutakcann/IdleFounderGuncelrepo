@@ -11,17 +11,22 @@ namespace UnityEngine {
   public class Object { public string name; } public class ScriptableObject : Object { public static T CreateInstance<T>() where T: ScriptableObject, new() => new T(); }
   public class Texture2D : Object {} public class Component : Object { public GameObject gameObject; public T GetComponent<T>() => default; }
   public class Behaviour : Component { public bool enabled; public bool isActiveAndEnabled { get; } } public class MonoBehaviour : Behaviour {}
+  public static class Application { public static bool isBatchMode; }
+  public class Camera : Behaviour {} public class Light : Behaviour {}
   public class GameObject : Object {
+    public T GetComponent<T>() => default;
     public GameObject(string n=null){} public T AddComponent<T>() where T: Component, new() => new T();
     public bool activeInHierarchy { get; }
     public T[] GetComponentsInChildren<T>() => Array.Empty<T>();
   }
   public static class Mathf { public const float PI=3.14159265f; public static float Min(float a,float b)=>Math.Min(a,b); public static float Clamp01(float v)=>v<0?0:v>1?1:v; public static float Cos(float f)=>(float)Math.Cos(f); public static float Sin(float f)=>(float)Math.Sin(f); }
   public static class Screen { public static Rect safeArea; public static int width, height; }
-  public static class Time { public static float unscaledTime; }
+  public static class Time { public static double unscaledTimeAsDouble; public static float unscaledTime; }
   public static class Debug { public static void Log(object o){} public static void LogError(object o){} }
   public static class Resources { public static T Load<T>(string p) where T: Object => default; }
-  public static class PlayerPrefs { public static int GetInt(string k,int d)=>d; public static void SetInt(string k,int v){} }
+  public static class PlayerPrefs { public static bool HasKey(string k) => false;
+    public static string GetString(string k) => ""; public static void SetString(string k, string v) {}
+    public static void Save() {} public static int GetInt(string k,int d)=>d; public static void SetInt(string k,int v){} }
   public static class QualitySettings { public static int GetQualityLevel()=>0; }
   public class TooltipAttribute : Attribute { public TooltipAttribute(string s){} }
   public class RequireComponent : Attribute { public RequireComponent(Type t){} }
@@ -46,7 +51,7 @@ namespace UnityEngine.UIElements {
     StyleEnum<FlexDirection> flexDirection{get;set;} StyleEnum<Justify> justifyContent{get;set;} StyleEnum<Align> alignItems{get;set;} StyleEnum<Wrap> flexWrap{get;set;}
     StyleEnum<Position> position{get;set;} StyleColor backgroundColor{get;set;} StyleBackground backgroundImage{get;set;} }
   public interface IResolvedStyle { DisplayStyle display{get;} Color color{get;} }
-  public interface IVisualElementScheduledItem { void Pause(); IVisualElementScheduledItem StartingIn(long ms); }
+  public interface IVisualElementScheduledItem { IVisualElementScheduledItem Every(long ms); void Pause(); IVisualElementScheduledItem StartingIn(long ms); }
   public interface IVisualElementScheduler { IVisualElementScheduledItem Execute(Action a); }
   public class EventBase { public void StopPropagation(){} } public class EventBase<T> : EventBase where T: EventBase<T>, new() {}
   public class ClickEvent : EventBase<ClickEvent> {} public class NavigationSubmitEvent : EventBase<NavigationSubmitEvent> {}
@@ -93,7 +98,13 @@ namespace UnityEngine.UIElements {
 namespace UnityEditor {
   public class MenuItem : Attribute { public MenuItem(string p){} }
   public class SceneAsset : UnityEngine.Object {}
-  public static class EditorApplication { public static bool isPlaying, isPlayingOrWillChangePlaymode, isCompiling; }
+  public class InitializeOnLoadMethodAttribute : Attribute {}
+  public class EditorBuildSettingsScene { public EditorBuildSettingsScene(string path, bool enabled){} }
+  public static class EditorBuildSettings { public static EditorBuildSettingsScene[] scenes = Array.Empty<EditorBuildSettingsScene>(); }
+  public static class EditorApplication {
+    public static bool isPlaying, isPlayingOrWillChangePlaymode, isCompiling, isUpdating;
+    public static Action delayCall;
+  }
   public static class AssetDatabase {
     public static T LoadAssetAtPath<T>(string p) where T: UnityEngine.Object => default;
     public static string GetAssetPath(UnityEngine.Object o) => "";
@@ -101,7 +112,7 @@ namespace UnityEditor {
   }
 }
 namespace UnityEngine.SceneManagement {
-  public struct Scene { public string path; public GameObject[] GetRootGameObjects() => Array.Empty<GameObject>(); }
+  public struct Scene { public bool IsValid() => true; public bool isDirty, isLoaded; public string path; public GameObject[] GetRootGameObjects() => Array.Empty<GameObject>(); }
   public static class SceneManager { public static int sceneCount; public static Scene GetActiveScene() => default; }
 }
 namespace UnityEditor.SceneManagement {
@@ -113,5 +124,14 @@ namespace UnityEditor.SceneManagement {
     public static Scene OpenScene(string path)=>default;
     public static Scene NewScene(NewSceneSetup s, NewSceneMode m)=>default;
     public static bool SaveScene(Scene s,string p)=>true;
+  }
+}
+
+// The camera and procedural scene are verified separately from this interface check.
+namespace IndieFounder.UI01.Demo {
+  public sealed class IFOfficeView {
+    public static IFOfficeView Mount(UnityEngine.GameObject host) => null;
+    public void SetMenuPreview(bool preview) {}
+    public void Refresh(int expansion, int style, int team, int[] slots) {}
   }
 }

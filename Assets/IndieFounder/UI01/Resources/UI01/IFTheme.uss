@@ -25,6 +25,7 @@
     --if-color-on-light: #0B0F1A;
     --if-color-on-dark: #FFFFFF;
     --if-color-glass-translucent: rgba(42, 51, 82, 0.82);
+    --if-color-menu-glass: rgba(11, 15, 26, 0.88);
     --if-color-scrim: rgba(11, 15, 26, 0.72);
     --if-color-focus-ring: #F8FAFC;
     --if-color-hover-overlay: rgba(255, 255, 255, 0.10);

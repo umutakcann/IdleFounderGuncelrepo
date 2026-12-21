@@ -18,6 +18,7 @@ namespace IndieFounder.UI01
             Item = item; name = "shop-item-" + item.Id;
             AddToClassList("if-card"); AddToClassList("if-shop-card"); focusable = true;
             var thumb = new VisualElement(); thumb.AddToClassList("if-shop-card__thumb");
+            IFVectorIcon.Attach(thumb, IFVectorIcon.FromKey(item.Id), 74);
             var title = new Label(item.Name); title.AddToClassList("if-text-body"); title.AddToClassList("if-shop-card__name");
             var stars = new Label(item.Stars); stars.AddToClassList("if-shop-card__stars"); stars.AddToClassList("if-tier-" + (int)item.Tier);
             stars.tooltip = item.Tier.ToString();
@@ -144,6 +145,8 @@ namespace IndieFounder.UI01
         public void RefreshSelection()
         {
             long cash = _svc.Cash; int lvl = _svc.Level;
+            _dThumb.Clear();
+            if (_selected != null) IFVectorIcon.Attach(_dThumb, IFVectorIcon.FromKey(_selected.Id), 112);
             foreach (var c in _cards) c.Refresh(ShopCatalog.Availability(c.Item, cash, lvl), c.Item == _selected);
             if (_selected == null) { BuyButton.style.display = DisplayStyle.None; _dName.text = ""; _dDesc.text = ""; _dTier.text = ""; _dBonuses.Clear(); _dReason.text = ""; return; }
             var a = ShopCatalog.Availability(_selected, cash, lvl);

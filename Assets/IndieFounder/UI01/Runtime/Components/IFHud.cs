@@ -138,6 +138,7 @@ namespace IndieFounder.UI01
             focusable = true;
             _icon.AddToClassList("if-app-tile__icon");
             _icon.AddToClassList("if-icon--" + d.IconKey);
+            IFVectorIcon.Attach(_icon, IFVectorIcon.FromKey(d.IconKey), 36);
             _label.AddToClassList("if-app-tile__label");
             _status.AddToClassList("if-app-tile__status");
             Add(_icon); Add(_label); Add(_status); Add(Badge);
@@ -148,7 +149,7 @@ namespace IndieFounder.UI01
 
         public void Activate() => Tapped?.Invoke(App);
 
-        public void SetIcon(Texture2D t) { if (t != null) _icon.style.backgroundImage = new StyleBackground(t); }
+        public void SetIcon(Texture2D t) { if (t != null) { _icon.Clear(); _icon.style.backgroundImage = new StyleBackground(t); } }
 
         public void Refresh(AppDescriptor d, bool selected)
         {

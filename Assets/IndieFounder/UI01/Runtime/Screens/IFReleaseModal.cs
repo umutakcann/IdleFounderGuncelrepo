@@ -47,7 +47,7 @@ namespace IndieFounder.UI01
             r.Add(l); r.Add(value); return r;
         }
 
-        public void Set(ReleaseResult r)
+        public void Set(ReleaseResult r, long? net = null, int research = 0)
         {
             _game.text = r.GameName;
             _score.text = r.ReviewText + " / 10";
@@ -55,7 +55,9 @@ namespace IndieFounder.UI01
             _stars.text = new string('★', full) + (half ? "½" : "") + new string('☆', 5 - full - (half ? 1 : 0));
             _stars.tooltip = r.Stars.ToString("0.#") + " of 5 stars";
             _sales.text = r.SalesText; _revenue.text = r.RevenueText; _fans.text = r.FansText; _rep.text = r.ReputationText;
-            _mentor.text = MentorLines.ForRelease(r);
+            _mentor.text = net.HasValue
+                ? "Net " + UiFormat.SignedCash(net.Value) + "   /   +" + research + " RP   ·   " + MentorLines.ForRelease(r)
+                : MentorLines.ForRelease(r);
         }
     }
 }

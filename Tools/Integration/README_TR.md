@@ -1,5 +1,7 @@
 # UI-INT • İlk kurulum ve sonuç denetimi
 
+**GitHub ZIP’ini doğrudan açacaksanız [ana kurulumu](../../README.md) kullanın.** Bu sayfa yalnızca paketi başka bir projeye aktarmak içindir. Kaynak olarak Unity’nin henüz açmadığı, temiz bir ZIP kopyasını kullanın. Unity açılışta pakete yerel dosyalar ekler. Bağımsız başlatıcı ve proje ayarları diğer projeye taşınmaz.
+
 Bu araç Unity'yi çalıştırmadan paketi ve seçtiğiniz proje klasörünü denetler. İlk kurulumda yalnızca `Assets/IndieFounder/UI01/` dosyalarını ekler. Kayıtları, sahneleri, paket bağımlılıklarını ve mevcut `.meta` dosyalarını değiştirmez. Kurulumdan sonra eski HUD çalışmaya devam eder. Yeni HUD'u gerçek verilere bağlamak ayrı bir adımdır.
 
 ## 1. Önce salt okunur kontrol
@@ -62,12 +64,12 @@ $Parametreler = @(
 )
 $Islem = Start-Process -FilePath $Editor -ArgumentList $Parametreler -PassThru -Wait
 if ($Islem.ExitCode -ne 0) { throw "Unity hata verdi. Log dosyası $Log" }
-py -3 -B "$Arac\verify_editmode.py" "$Xml" --min-count 125
+py -3 -B "$Arac\verify_editmode.py" "$Xml" --min-count 139
 if ($LASTEXITCODE -ne 0) { throw "Test kanıtı geçersiz. Log dosyası $Log" }
 Write-Output $Kanit
 ```
 
-**125**, bu sürüm için beklenen 101 ortak ve 24 Unity’ye özel testin toplamıdır. Yeni sürümün test raporu daha yüksek bir sayı belirtiyorsa `--min-count` değerini ona yükseltin. XML kontrolü yalnız beklenen assembly'nin NUnit 3 çıktısında tüm testlerin geçtiğini, adların benzersiz ve sayaçların tutarlı olduğunu doğrular. Yanlış eski bir raporu, eksik belirli bir testin yerine başka bir testin gelmesini veya cihazdaki görsel sorunları tek başına tespit edemez. Bu raporu Console çıktısı, mevcut oyun testleri ve cihaz kontrolüyle birlikte saklayın.
+**139**, bu sürüm için beklenen 113 ortak ve 26 Unity’ye özel testin toplamıdır. Yeni sürümün test raporu daha yüksek bir sayı belirtiyorsa `--min-count` değerini ona yükseltin. XML kontrolü yalnız beklenen assembly'nin NUnit 3 çıktısında tüm testlerin geçtiğini, adların benzersiz ve sayaçların tutarlı olduğunu doğrular. Yanlış eski bir raporu, eksik belirli bir testin yerine başka bir testin gelmesini veya cihazdaki görsel sorunları tek başına tespit edemez. Bu raporu Console çıktısı, mevcut oyun testleri ve cihaz kontrolüyle birlikte saklayın.
 
 **Araçların kendi testlerini** paket kökünden `py -3 -B -m unittest discover -s .\Tools\Integration -v` ile çalıştırabilirsiniz. Geçici klasörler ve sentetik XML kullanılır. Bazı Windows kurulumlarında bağlantı oluşturma izni gerektiren iki test atlanabilir.
 

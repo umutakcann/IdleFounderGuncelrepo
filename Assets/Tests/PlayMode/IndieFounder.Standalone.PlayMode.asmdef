@@ -1,0 +1,13 @@
+{
+    "name": "IndieFounder.Standalone.PlayMode",
+    "rootNamespace": "Mighthawk.IndieFounder.Tests",
+    "references": [
+        "IndieFounder.UI01.Core",
+        "IndieFounder.UI01.Runtime",
+        "UnityEngine.TestRunner"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

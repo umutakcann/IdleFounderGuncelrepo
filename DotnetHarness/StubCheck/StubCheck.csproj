@@ -1,11 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Type-checks ALL UI01 code (Runtime/Editor/Tests) against API-shaped Unity stubs. NOT a substitute for Unity compilation:
+  <!-- Type-checks UI01 (except IFOfficeView) code (Runtime/Editor/Tests) against API-shaped Unity stubs. NOT a substitute for Unity compilation:
        it catches cross-file mistakes and wrong member names, but the stubs reflect our understanding of the Unity API. -->
-  <PropertyGroup><TargetFramework>net8.0</TargetFramework><LangVersion>9.0</LangVersion><Nullable>disable</Nullable>
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><LangVersion>9.0</LangVersion><DefineConstants>$(DefineConstants);UNITY_6000_0_OR_NEWER</DefineConstants><Nullable>disable</Nullable>
   <NoWarn>CS0067;CS0414;CS0169;CS0649</NoWarn><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
   <ItemGroup>
     <Compile Include="UnityStubs.cs" />
+    <Compile Include="../../Assets/Editor/IndieFounderStarter.cs" />
     <Compile Include="../../Assets/IndieFounder/UI01/**/*.cs" />
+    <!-- Procedural meshes and camera APIs require the actual Unity Editor. -->
+    <Compile Remove="../../Assets/IndieFounder/UI01/Runtime/Demo/IFOfficeView.cs" />
   </ItemGroup>
   <ItemGroup><PackageReference Include="NUnit" Version="3.14.0" /></ItemGroup>
 </Project>

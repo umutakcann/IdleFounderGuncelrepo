@@ -12,6 +12,8 @@
     <Compile Include="../../Assets/IndieFounder/UI01/Runtime/Demo/UI02DemoServices.cs" />
     <Compile Include="../../Assets/IndieFounder/UI01/Runtime/Demo/UI03DemoServices.cs" />
     <Compile Include="../../Assets/IndieFounder/UI01/Runtime/Demo/DemoSession.cs" />
+    <Compile Include="../../Assets/IndieFounder/UI01/Runtime/Demo/DemoWorkshop.cs" />
+    <Compile Include="../../Assets/IndieFounder/UI01/Runtime/Demo/DemoCareerLog.cs" />
     <Compile Include="../../Assets/IndieFounder/UI01/Core/**/*.cs" />
   </ItemGroup>
 </Project>

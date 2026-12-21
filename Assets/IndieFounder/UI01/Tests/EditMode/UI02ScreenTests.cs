@@ -20,6 +20,35 @@ namespace IndieFounder.UI01.Tests
         }
 
         [Test]
+        public void CareerHudRegistersOfficeAndResearchAndBuildsTheirLivePanels()
+        {
+            var hud = UI02DemoScreen.Build(new VisualElement());
+            Assert.AreEqual(OpenResult.Opened, hud.Navigation.Open(FounderApp.Office));
+            Assert.IsNotNull(hud.WindowLayer.Q("station-camera"));
+            Assert.IsNotNull(hud.WindowLayer.Q("station-server"));
+            Assert.AreEqual(OpenResult.Opened, hud.Navigation.Open(FounderApp.Research));
+            Assert.IsNotNull(hud.WindowLayer.Q("tech-global"));
+            Assert.AreEqual(2, hud.WindowLayer.Query<IFWorkshopWindow>().ToList().Count);
+            Assert.AreEqual(OpenResult.Opened, hud.Navigation.Open(FounderApp.Office));
+            Assert.AreEqual(2, hud.WindowLayer.Query<IFWorkshopWindow>().ToList().Count);
+            Assert.That(hud.Dock.Query<IFVectorIcon>().ToList().Count, Is.EqualTo(8));
+        }
+
+        [Test]
+        public void NewResearchPointsEnableTheFirstBranchWhenReopened()
+        {
+            var session = new DemoSession(resumeExample: true, career: true);
+            var research = new IFWorkshopWindow(session, new IFMainHud(), true);
+            research.Rebuild();
+            Assert.IsFalse(research.Q("tech-ci").Q<IFButton>().Interactable);
+            Assert.IsTrue(session.Tick(30));
+            Assert.IsTrue(session.Publish().HasValue);
+            research.Rebuild();
+            Assert.IsTrue(research.Q("tech-ci").Q<IFButton>().Interactable);
+            Assert.IsFalse(research.Q("tech-qa").Q<IFButton>().Interactable);
+        }
+
+        [Test]
         public void UnregisteredApps_AreComingSoon_RegisteredOpenLazily()
         {
             var hud = new IFMainHud();

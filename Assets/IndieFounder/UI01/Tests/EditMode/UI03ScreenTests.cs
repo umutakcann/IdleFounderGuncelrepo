@@ -74,6 +74,9 @@ namespace IndieFounder.UI01.Tests
             var texts = menu.Query<Label>().ToList().Select(l => l.text);
             Assert.That(RemovedHudPolicy.FindViolations(texts), Is.Empty);
             Assert.That(texts, Does.Contain("Lv. 3 · $12,500"));
+            Assert.That(texts, Does.Contain("Try sample career"));
+            menu.SetSave(new SaveSummary("Indie", 7500, 4));
+            Assert.That(menu.Query<Label>().ToList().Select(l => l.text), Does.Contain("Continue"));
         }
     }
 }
