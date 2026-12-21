@@ -1,0 +1,46 @@
+{
+  "_help": "Indie Founder 3D economy (S11). Edit numbers, save, press Play. Fields starting with _ are notes and are ignored. On PC a copy in the save folder (Application.persistentDataPath/balance.json) overrides this file.",
+
+  "_sales": "Copies sold per second at launch = basePeakSales x size x platform x reputation x quality^2 x fatigue. platformCut is the store's share.",
+  "basePeakSales": 3.0,
+  "platformCut": 0.30,
+
+  "_time": "Rent and salaries are paid every daySeconds of real time (shown as /min).",
+  "daySeconds": 60,
+
+  "_prices": "Multipliers on the shop prices written in code (3 = three times the old list price).",
+  "decorPriceMult": 3.0,
+  "itemPriceMult": 3.0,
+
+  "_stages": "Garage, Coworking Space, Small Office. minExpansions = room expansions needed before moving (Small Office needs 4 of the 6).",
+  "stages": [
+    { "minLevel": 1, "moveCost": 0,     "rent": 0,   "payout": 0.0,  "minExpansions": 0 },
+    { "minLevel": 3, "moveCost": 4500,  "rent": 60,  "payout": 0.15, "minExpansions": 0 },
+    { "minLevel": 10, "moveCost": 400000, "rent": 200, "payout": 0.35, "minExpansions": 4 }
+  ],
+  "_expand": "Room expansion: 6 steps of +1 m (right wall, then back wall, alternating). Price, Founder level and build time (seconds) per step.",
+  "expandPrices": [3000, 6000, 12000, 20000, 30000, 45000],
+  "expandLevels": [2, 3, 5, 6, 8, 10],
+  "expandTimes": [20, 45, 90, 180, 300, 480],
+
+  "_xp": "XP to the next level = xpBase x xpGrowth^(level-1). XP per game = work x xpPerWork.",
+  "xpBase": 240,
+  "xpGrowth": 1.55,
+  "xpPerWork": 0.6,
+
+  "_fatigue": "Among the last fatigueWindow releases, every game with the same genre and every game with the same topic counts as a repeat. Each repeat costs fatiguePerRepeat of sales, never below fatigueFloor.",
+  "fatigueWindow": 5,
+  "fatiguePerRepeat": 0.2,
+  "fatigueFloor": 0.2,
+
+  "_fans": "Fans per copy sold; games with a review of greatReview or more earn fansPerCopyGreat. fansForLevel[L] = fans needed to buy shop items of level L.",
+  "fansPerCopy": 1.0,
+  "fansPerCopyGreat": 1.5,
+  "greatReview": 70,
+  "fansForLevel": [0, 0, 250, 700, 1500, 2500, 5000, 9000, 15000, 25000, 50000],
+
+  "_staff": "Salary per /min by skill (none, junior, mid, senior). Hiring costs 3x the salary.",
+  "salaryBySkill": [0, 15, 35, 70],
+  "hireLevel": 2,
+  "updateCostPerSize": 80
+}

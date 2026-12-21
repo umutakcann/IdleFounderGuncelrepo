@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Indie Founder — UI-01 Design System v1.1 (dark theme only)
+   Values are at the 2532x1170 reference resolution; PanelSettings scales them.
+   Colour values MUST match Core/DesignTokens.cs (checked by DesignTokenTests).
+   Components use only these variables; no raw hex below the :root block.
+   ========================================================================== */
+:root {
+    --if-color-background: #0B0F1A;
+    --if-color-surface: #141B2B;
+    --if-color-surface-secondary: #1E2A45;
+    --if-color-glass: #2A3352;
+    --if-color-panel: #242C46;
+    --if-color-brand-purple: #6C5CE7;
+    --if-color-primary-cta: #FFB347;
+    --if-color-success: #16A34A;
+    --if-color-warning: #F59E0B;
+    --if-color-danger: #B91C1C;
+    --if-color-error-indicator: #EF4444;
+    --if-color-gold: #FACC15;
+    --if-color-text-primary: #F8FAFC;
+    --if-color-text-secondary: #CBD5E1;
+    --if-color-neutral: #334155;
+
+    /* derived (state tints, translucent glass) */
+    --if-color-on-light: #0B0F1A;
+    --if-color-on-dark: #FFFFFF;
+    --if-color-glass-translucent: rgba(42, 51, 82, 0.82);
+    --if-color-scrim: rgba(11, 15, 26, 0.72);
+    --if-color-focus-ring: rgba(108, 92, 231, 0.9);
+    --if-color-hover-overlay: rgba(255, 255, 255, 0.10);
+    --if-color-pressed-overlay: rgba(0, 0, 0, 0.18);
+
+    --if-radius-chip: 12px;
+    --if-radius-button: 14px;
+    --if-radius-card: 16px;
+    --if-radius-panel: 20px;
+    --if-radius-modal: 24px;
+
+    --if-space-1: 4px;  --if-space-2: 8px;  --if-space-3: 12px; --if-space-4: 16px;
+    --if-space-5: 20px; --if-space-6: 24px; --if-space-7: 32px; --if-space-8: 40px;
+
+    --if-touch-min: 48px;
+
+    --if-font-h1: 48px; --if-font-h2: 36px; --if-font-h3: 28px;
+    --if-font-body: 22px; --if-font-body-small: 20px; --if-font-caption: 18px;
+    --if-font-resource: 24px;
+}
+
+/* ---------- base ---------- */
+.if-root { flex-grow: 1; -unity-font-definition: url("/Assets/IndieFounder/UI01/Fonts/Inter-Regular.ttf"); color: var(--if-color-text-primary); font-size: var(--if-font-body); }
+.if-text-h1 { font-size: var(--if-font-h1); -unity-font-definition: url("/Assets/IndieFounder/UI01/Fonts/Inter-Bold.ttf"); }
+.if-text-h2 { font-size: var(--if-font-h2); -unity-font-definition: url("/Assets/IndieFounder/UI01/Fonts/Inter-Bold.ttf"); }
+.if-text-h3 { font-size: var(--if-font-h3); -unity-font-definition: url("/Assets/IndieFounder/UI01/Fonts/Inter-SemiBold.ttf"); }
+.if-text-body { font-size: var(--if-font-body); }
+.if-text-body-small { font-size: var(--if-font-body-small); }
+.if-text-caption { font-size: var(--if-font-caption); -unity-font-definition: url("/Assets/IndieFounder/UI01/Fonts/Inter-Medium.ttf"); color: var(--if-color-text-secondary); }
+.if-text-secondary { color: var(--if-color-text-secondary); }
+.if-text-mono { -unity-font-definition: url("/Assets/IndieFounder/UI01/Fonts/IBMPlexMono-SemiBold.ttf"); }
+
+/* ---------- surfaces ---------- */
+.if-panel {
+    background-color: var(--if-color-glass-translucent);
+    border-radius: var(--if-radius-panel);
+    border-width: 1px; border-color: rgba(255, 255, 255, 0.08);
+    padding: var(--if-space-5);
+}
+.if-card {
+    background-color: var(--if-color-panel);
+    border-radius: var(--if-radius-card);
+    padding: var(--if-space-4);
+}
+.if-modal {
+    background-color: var(--if-color-surface);
+    border-radius: var(--if-radius-modal);
+    padding: var(--if-space-6);
+    border-width: 1px; border-color: rgba(108, 92, 231, 0.35);
+    max-width: 80%;
+}
+.if-scrim {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    background-color: var(--if-color-scrim);
+    align-items: center; justify-content: center;
+}
+/* Low-quality / reduced-transparency fallback: opaque, no glass. Toggled on the root by IFQuality. */
+.if-quality-low .if-panel { background-color: var(--if-color-panel); }
+.if-quality-low .if-scrim { background-color: rgba(11, 15, 26, 0.9); }
+
+/* ---------- buttons ---------- */
+.if-btn {
+    min-height: var(--if-touch-min); min-width: var(--if-touch-min);
+    border-radius: var(--if-radius-button);
+    border-width: 0;
+    padding: var(--if-space-2) var(--if-space-5);
+    font-size: var(--if-font-body); -unity-font-definition: url("/Assets/IndieFounder/UI01/Fonts/Inter-Bold.ttf");
+    -unity-text-align: middle-center;
+    margin: var(--if-space-1);
+    transition-property: background-color, scale, opacity;
+    transition-duration: 0.12s;
+}
+.if-btn--primary   { background-color: var(--if-color-primary-cta);  color: var(--if-color-on-light); }
+.if-btn--secondary { background-color: var(--if-color-brand-purple); color: var(--if-color-on-dark); }
+.if-btn--tertiary  { background-color: var(--if-color-neutral);      color: var(--if-color-on-dark); }
+.if-btn--success   { background-color: var(--if-color-success);      color: var(--if-color-on-light); }
+.if-btn--warning   { background-color: var(--if-color-warning);      color: var(--if-color-on-light); }
+.if-btn--danger    { background-color: var(--if-color-danger);       color: var(--if-color-on-dark); }
+.if-btn--gold      { background-color: var(--if-color-gold);         color: var(--if-color-on-light); }
+
+.if-btn:hover, .if-btn.is-hover { scale: 1.02 1.02; }
+.if-btn:active, .if-btn.is-pressed { scale: 0.97 0.97; }
+.if-btn:focus, .if-btn.is-focused { border-width: 3px; border-color: var(--if-color-focus-ring); }
+.if-btn.is-selected { border-width: 3px; border-color: var(--if-color-brand-purple); }
+.if-btn.is-error { border-width: 3px; border-color: var(--if-color-error-indicator); }
+/* Disabled/locked keep text contrast: neutral surface + secondary text instead of fading the CTA colour. */
+.if-btn.is-disabled, .if-btn:disabled, .if-btn.is-locked {
+    background-color: var(--if-color-surface-secondary); color: var(--if-color-text-secondary); scale: 1 1;
+}
+.if-btn.is-loading { opacity: 0.85; }
+.if-btn__icon { width: 28px; height: 28px; margin-right: var(--if-space-2); }
+.if-icon-btn { width: 56px; height: 56px; padding: var(--if-space-2); }
+
+/* ---------- resource bar ---------- */
+.if-resource-bar { flex-direction: row; align-items: center; justify-content: flex-end; }
+.if-chip {
+    flex-direction: row; align-items: center;
+    min-height: var(--if-touch-min);
+    background-color: var(--if-color-surface);
+    border-radius: var(--if-radius-chip);
+    border-width: 1px; border-color: rgba(255, 255, 255, 0.08);
+    padding: var(--if-space-2) var(--if-space-4);
+    margin-left: var(--if-space-3);
+    min-width: 168px;
+}
+.if-chip__icon { width: 32px; height: 32px; margin-right: var(--if-space-2); }
+.if-chip__value { font-size: var(--if-font-resource); -unity-font-definition: url("/Assets/IndieFounder/UI01/Fonts/IBMPlexMono-SemiBold.ttf"); color: var(--if-color-text-primary); }
+.if-chip--cash .if-chip__icon { background-color: var(--if-color-success); border-radius: 6px; }
+.if-chip--reputation .if-chip__icon { background-color: var(--if-color-gold); border-radius: 16px; }
+.if-chip--fans .if-chip__icon, .if-chip--team .if-chip__icon { background-color: var(--if-color-text-secondary); border-radius: 16px; }
+.if-chip.is-unavailable .if-chip__value { color: var(--if-color-text-secondary); }
+.if-chip.is-up { border-color: var(--if-color-success); }
+.if-chip.is-down { border-color: var(--if-color-error-indicator); }
+.if-chip.is-full .if-chip__value { color: var(--if-color-warning); }
+
+/* ---------- progress ---------- */
+.if-progress { height: 14px; border-radius: 7px; background-color: var(--if-color-neutral); overflow: hidden; }
+.if-progress__fill { height: 100%; border-radius: 7px; background-color: var(--if-color-success); }
+.if-progress--xp .if-progress__fill { background-color: var(--if-color-brand-purple); }
+.if-progress--warning .if-progress__fill { background-color: var(--if-color-warning); }
+
+/* ---------- dock / app tiles ---------- */
+.if-dock {
+    flex-direction: row; align-items: stretch;
+    background-color: var(--if-color-glass-translucent);
+    border-radius: var(--if-radius-panel);
+    padding: var(--if-space-2);
+}
+.if-app-tile {
+    min-width: 120px; min-height: 88px;
+    align-items: center; justify-content: center;
+    background-color: var(--if-color-surface);
+    border-radius: var(--if-radius-button);
+    margin: 0 var(--if-space-1);
+    padding: var(--if-space-2);
+}
+.if-app-tile__icon { width: 36px; height: 36px; margin-bottom: var(--if-space-1); }
+.if-app-tile__label { font-size: var(--if-font-caption); -unity-font-definition: url("/Assets/IndieFounder/UI01/Fonts/Inter-Bold.ttf"); color: var(--if-color-text-primary); }
+.if-app-tile.is-selected { background-color: var(--if-color-brand-purple); }
+.if-app-tile.is-selected .if-app-tile__label { color: var(--if-color-on-dark); }
+.if-app-tile:hover { background-color: var(--if-color-surface-secondary); }
+.if-app-tile.is-selected:hover { background-color: var(--if-color-brand-purple); }
+.if-app-tile.is-locked, .if-app-tile.is-coming-soon { opacity: 1; }
+.if-app-tile.is-locked .if-app-tile__label, .if-app-tile.is-coming-soon .if-app-tile__label { color: var(--if-color-text-secondary); }
+.if-app-tile__status { font-size: 14px; color: var(--if-color-text-secondary); }
+
+/* ---------- badge / toast / tooltip / mentor ---------- */
+.if-badge {
+    position: absolute; top: -6px; right: -6px;
+    min-width: 26px; height: 26px; border-radius: 13px;
+    background-color: var(--if-color-danger); color: var(--if-color-on-dark);
+    font-size: 16px; -unity-font-definition: url("/Assets/IndieFounder/UI01/Fonts/Inter-Bold.ttf"); -unity-text-align: middle-center;
+    padding: 0 6px;
+}
+.if-toast-host { position: absolute; top: 120px; left: 0; right: 0; align-items: center; }
+.if-toast {
+    flex-direction: row; align-items: center;
+    background-color: var(--if-color-surface);
+    border-radius: var(--if-radius-card);
+    border-left-width: 6px; border-color: var(--if-color-brand-purple);
+    padding: var(--if-space-3) var(--if-space-5);
+    margin-bottom: var(--if-space-2);
+    transition-property: opacity, translate; transition-duration: 0.2s;
+}
+.if-toast--success { border-color: var(--if-color-success); }
+.if-toast--warning { border-color: var(--if-color-warning); }
+.if-toast--error { border-color: var(--if-color-error-indicator); }
+.if-toast.is-hidden { opacity: 0; translate: 0 -12px; }
+.if-tooltip {
+    position: absolute;
+    background-color: var(--if-color-surface-secondary);
+    border-radius: var(--if-radius-chip);
+    padding: var(--if-space-2) var(--if-space-3);
+    font-size: var(--if-font-caption); color: var(--if-color-text-primary);
+    max-width: 420px; white-space: normal;
+}
+.if-mentor { flex-direction: row; align-items: flex-start; }
+.if-mentor__avatar { width: 96px; height: 96px; border-radius: 48px; border-width: 3px; border-color: var(--if-color-brand-purple); background-color: var(--if-color-surface-secondary); }
+.if-mentor__bubble {
+    margin-left: var(--if-space-3);
+    background-color: var(--if-color-surface);
+    border-radius: var(--if-radius-card);
+    border-width: 2px; border-color: var(--if-color-brand-purple);
+    padding: var(--if-space-4);
+    max-width: 640px;
+}
+.if-mentor__tag {
+    align-self: flex-start;
+    background-color: var(--if-color-brand-purple); color: var(--if-color-on-dark);
+    border-radius: 10px; padding: 2px var(--if-space-3);
+    font-size: var(--if-font-caption); -unity-font-definition: url("/Assets/IndieFounder/UI01/Fonts/Inter-Bold.ttf");
+    margin-bottom: var(--if-space-2);
+}
+
+/* ---------- reduced motion ---------- */
+.if-reduced-motion .if-btn, .if-reduced-motion .if-toast { transition-duration: 0s; }
+.if-reduced-motion .if-btn:hover, .if-reduced-motion .if-btn:active { scale: 1 1; }

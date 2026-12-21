@@ -1,0 +1,9 @@
+using UnityEngine;
+namespace IndieFounder.ThreeD {
+ public class CompanyCreator {
+  static readonly string[] Keys={"game","software","commerce","fashion","ai"}, Names={"Game Studio","Software Company","E-Commerce","Fashion Company","AI Company"}, Colors={"teal","blue","gold","purple"}, Marks={"circle","diamond","square"};
+  string company="My Studio", founder="Founder"; int sector,background=1,color,mark,skin=1,outfit; string error="";
+  public static string SectorName(string key){int i=System.Array.IndexOf(Keys,key);return Names[i<0?0:i];}
+  public SaveData Draw(){GUILayout.Label("Create your company");GUILayout.Label("Company name");company=GUILayout.TextField(company,48);GUILayout.Label("Founder name");founder=GUILayout.TextField(founder,32);GUILayout.Label("Sector");sector=GUILayout.SelectionGrid(sector,Names,1);GUILayout.Label("Founder background");for(int i=0;i<D.Backgrounds.Length;i++)if(GUILayout.Toggle(background==i,D.Backgrounds[i].name+" ($"+D.Backgrounds[i].cash+")"))background=i;GUILayout.Label(D.Backgrounds[background].desc);GUILayout.Label("Brand color");color=GUILayout.SelectionGrid(color,Colors,2);GUILayout.Label("Logo shape");mark=GUILayout.SelectionGrid(mark,Marks,3);GUILayout.Label("Skin tone");skin=GUILayout.SelectionGrid(skin,new[]{"Light","Medium","Dark"},3);GUILayout.Label("Outfit");outfit=GUILayout.SelectionGrid(outfit,new[]{"Blue","Green","Gray"},3);if(sector!=0)GUILayout.Label("Sector identity only: dedicated business mechanics are not implemented yet.");GUILayout.Label(error);if(!GUILayout.Button("Create company"))return null;if(string.IsNullOrWhiteSpace(company)||string.IsNullOrWhiteSpace(founder)){error="Enter both names.";return null;}var s=Game.NewRun(new Look{name=founder.Trim(),skin=skin,outfit=outfit},background,company.Trim());s.startupSector=Keys[sector];s.brandColor=Colors[color];s.brandMark=Marks[mark];s.lastMessage="The journey begins: "+Names[sector];return s;}
+ }
+}

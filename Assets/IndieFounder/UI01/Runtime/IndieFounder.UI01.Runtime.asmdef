@@ -1,0 +1,11 @@
+{
+    "name": "IndieFounder.UI01.Runtime",
+    "rootNamespace": "IndieFounder.UI01",
+    "references": ["IndieFounder.UI01.Core"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "autoReferenced": true,
+    "noEngineReferences": false
+}

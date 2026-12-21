@@ -1,0 +1,42 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+*.apk
+*.aab
+*.unitypackage
+crashlytics-build.properties
+.vs/
+.idea/
+# Secrets — never commit
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+.env
+
+# Third-party Asset Store packages: not redistributable, re-import from Package Manager > My Assets
+/Assets/civilian_girl/
+/Assets/civilian_girl.meta
+/Assets/Ithappy/
+/Assets/Ithappy.meta
+/Assets/civilian_girl.meta
+/Assets/officepack/
+/Assets/officepack.meta
+/Builds/Art/
+
+# UI01 .NET test harness build output
+/DotnetHarness/**/bin/
+/DotnetHarness/**/obj/

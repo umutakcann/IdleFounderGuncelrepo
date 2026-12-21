@@ -1,0 +1,11 @@
+{
+    "name": "IndieFounder.UI01.Core",
+    "rootNamespace": "IndieFounder.UI01",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "autoReferenced": true,
+    "noEngineReferences": true
+}

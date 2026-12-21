@@ -1,0 +1,8 @@
+{
+    "name": "IndieFounder.UI01.Editor",
+    "rootNamespace": "IndieFounder.UI01.Editor",
+    "references": ["IndieFounder.UI01.Core", "IndieFounder.UI01.Runtime"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "autoReferenced": true
+}
