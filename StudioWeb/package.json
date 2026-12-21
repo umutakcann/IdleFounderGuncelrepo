@@ -2,7 +2,7 @@
   "name": "indie-founder-studio-web",
   "private": true,
   "scripts": {
-    "test": "node test-engine.cjs && node check-room.cjs"
+    "test": "node test-engine.cjs && node test-career.cjs && node check-room.cjs && node check-career.cjs && node check-3d.cjs"
   },
   "devDependencies": {
     "jsdom": "26.1.0"

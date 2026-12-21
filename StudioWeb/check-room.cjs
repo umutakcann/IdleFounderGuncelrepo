@@ -66,7 +66,7 @@ function release(){
   button.click();check();
   assert.deepEqual(state(),done);
 }
-try {
+if (require.main === module) try {
   load();
   assert.equal(cash(),12500);
   assert.equal(all('[data-act^=pick-]').length,3);
@@ -193,3 +193,5 @@ try {
   assert.deepEqual(errors,[]);
   console.log('All checks passed. No jsdom warnings or errors.');
 } finally {win?.close()}
+
+module.exports={load,check,close,reopen,tick,get,find,all,state,text,click,act,page,cash,ok}

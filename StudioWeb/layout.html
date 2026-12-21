@@ -1,20 +1,34 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#141529">
-<link rel="icon" href="media/hawk.svg"><title>Indie Founder · İlk Stüdyom</title><meta name="description" content="İlk oyununu yayınla, hayran kazan ve stüdyonu kur. Mighthawk Studios tarafından sunulan Türkçe web prototipi."><meta property="og:title" content="Indie Founder · İlk Stüdyom"><meta property="og:description" content="Üç fikir, bir stüdyo. İlk oyununu sen seç."><meta property="og:image" content="media/studio.png"><style>__STYLE__</style></head>
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141529"><link rel="icon" href="media/hawk.svg">
+<title>Indie Founder · Mighthawk Studios</title>
+<meta name="description" content="Oyunlarını geliştir, anlaşmalar yap ve kendi stüdyonu büyüt. Türkçe bağımsız oyun stüdyosu simülasyonu.">
+<meta property="og:title" content="Indie Founder · Stüdyonu kur">
+<meta property="og:description" content="Küçük bir masadan dünya sahnesine. Bir sonraki hit oyunun ne olacak?">
+<meta property="og:image" content="media/studio.png">
+<style>__STYLE__</style></head>
 <body><div id="game">
-<header><div class="identity"><img src="media/hawk.svg" alt=""><div>Indie Founder<span>FOUNDER OS · PROTOTİP</span></div></div>
-<div id="stats"></div><button id="help" class="round" aria-label="Ayarlar ve yardım" data-page="help"></button></header>
+<header><div class="identity"><img src="media/hawk.svg" alt=""><div>Indie Founder<span>FOUNDER OS</span></div></div>
+<div id="stats"></div><div class="utility"><button id="mail" class="round" aria-label="Gelen kutusu" data-page="mail"></button><button id="help" class="round" aria-label="Ayarlar ve yardım" data-page="help"></button></div></header>
 <main>
 <div class="world">
 <div id="scene">
-<img class="base" alt="Ahşap zeminli, sıcak ışıklı bağımsız oyun stüdyon" src="__LOFT__">
-<div id="screen" aria-hidden="true"></div><button id="monitor" aria-label="Masada proje ekranını aç" data-page="desk"></button><button class="prop" id="gift" hidden data-act="reward" aria-label="Ücretsiz ekipmanını seç"><img src="__GIFT__" alt=""></button><div id="props"></div>
+<img class="base" alt="Ahşap zeminli, sıcak ışıklı oyun stüdyon" src="__LOFT__">
+<div id="screen" aria-hidden="true"></div>
+<button id="monitor" aria-label="Masada proje ekranını aç" data-page="desk"></button>
+<div id="props"></div>
+<canvas id="studio3d" aria-label="Etkileşimli stüdyo"></canvas>
+<button class="prop" id="gift" hidden data-act="reward" aria-label="Ücretsiz ekipmanını seç"><img src="__GIFT__" alt=""></button>
 </div>
-<div class="level"><div class="split"><b id="rank"></b><span id="xp"></span></div><div class="rail"><i id="xpbar"></i></div></div>
+<button class="level" data-page="company" aria-label="Şirket ve hedefler">
+<span class="rankMark" id="rank"></span><span class="profile"><b id="company"></b><span class="rail"><i id="xpbar"></i></span><span id="xp"></span></span></button>
 <button id="status" data-page="desk" hidden></button>
-<div id="message" role="status" hidden></div>
+<button id="quest" data-page="company"></button>
 </div>
 <nav aria-label="Stüdyo menüsü"></nav>
 <section id="paper" aria-label="Founder OS" tabindex="-1"></section>
 </main></div>
-<script>__ENGINE__</script><script>__UI__</script></body></html>
+<div id="message" role="status" hidden></div>
+<script>__ENGINE__</script><script src="media/three.min.js"></script><script>__ROOM__</script><script>__UI__</script></body></html>

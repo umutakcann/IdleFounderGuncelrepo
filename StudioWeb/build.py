@@ -33,11 +33,13 @@ def make():
     parts = {
         "STYLE": read("ui.css"),
         "ENGINE": read("engine.js"),
+        "ROOM": read("room3d.js"),
         "UI": read("ui.js"),
+        "DECOR": json.dumps([art(name) for name in ("vinyl", "reef", "gallery")]),
         "LOFT": art("loft"),
         "GIFT": art("gift"),
         "ART": json.dumps([art(name) for name in ("arcade", "camera", "server")]),
-        "COVERS": json.dumps([art(name) for name in ("garden", "race", "orbit")]),
+        "COVERS": json.dumps([art(name) for name in ("garden", "race", "orbit", "lantern", "citadel", "pulse")]),
     }
     for key, content in parts.items():
         token = f"__{key}__"
