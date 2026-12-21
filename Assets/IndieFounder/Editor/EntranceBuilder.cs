@@ -105,7 +105,7 @@ namespace IndieFounder.ThreeD.EditorTools {
    B(outside, "Stoop", new Vector3(cx, .08f, wallOut + .45f), new Vector3(w + .8f, .16f, .9f), concrete);
    B(outside, "Stoop step", new Vector3(cx, .035f, wallOut + 1.05f), new Vector3(w + .5f, .07f, .32f), concrete);
    B(outside, "Doormat (outside)", new Vector3(cx, .166f, wallOut + .38f), new Vector3(w * .8f, .012f, .42f), matBrown);
-   float cy = wallTop > 1.8f ? Mathf.Min(tTop + .22f, wallTop - .04f) : tTop + .22f;
+   float cy = wallTop > 1.8f ? Mathf.Min(tTop + .22f, wallTop - .2f) : tTop + .22f;
    B(outside, "Canopy", new Vector3(cx, cy, wallOut + .42f), new Vector3(w + .9f, .05f, .88f), roof, new Vector3(12, 0, 0));
    B(outside, "Canopy fascia", new Vector3(cx, cy - .12f, wallOut + .84f), new Vector3(w + .9f, .1f, .04f), wood, new Vector3(12, 0, 0));
    foreach (float s in new[] { -1f, 1f }) {

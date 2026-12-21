@@ -909,3 +909,45 @@
 .achv-col { flex-direction: column; flex-shrink: 1; }
 .achv-name { font-size: 16px; color: var(--c-text); margin: 0; }
 .achv-desc { font-size: 13px; color: var(--c-text-d25); margin: 0; white-space: normal; }
+
+/* ---- v0.20 MVP polish: buttons and menus
+   Bigger touch targets, readable labels, a pressed state you can feel, a clear "selected" look and tidier settings sections.
+   Colours stay theme variables, so UITheme presets still recolour everything. */
+.btn { height: 42px; min-width: 64px; padding: 0 16px; font-size: 15px; -unity-font-style: bold; border-bottom-width: 3px; border-bottom-color: var(--c-surface-l07); transition-property: scale, background-color, border-color; transition-duration: 0.1s; }
+.btn:hover { border-color: var(--c-brand-l20-a80); border-bottom-color: var(--c-surface-l07); }
+.btn:active { scale: 0.96 0.96; border-bottom-width: 1px; margin-top: 5px; }
+.btn--small { height: 36px; min-width: 56px; font-size: 14px; padding: 0 14px; }
+.btn--pri, .btn--cta { border-bottom-color: var(--c-action-d16); }
+.btn--pri:hover, .btn--cta:hover { border-color: var(--c-action-l20); border-bottom-color: var(--c-action-d16); }
+.btn--danger { border-bottom-color: var(--c-ink); }
+.btn--sel, .btn--sel:hover { background-color: var(--c-brand); border-color: var(--c-brand-l38); border-bottom-color: var(--c-brand-l10); color: var(--c-text); }
+.btn--ghost { border-bottom-width: 0; }
+.btn:disabled { opacity: 0.45; scale: 1 1; }
+
+/* dock: icons lift on hover, press down on tap, open app reads at a glance */
+.dock-app { transition-property: translate, scale, background-color; transition-duration: 0.12s; }
+.dock-app:hover { translate: 0 -3px; }
+.dock-app:active { scale: 0.95 0.95; translate: 0 0; }
+.dock-app-label { -unity-font-style: bold; font-size: 14px; }
+.speed-btn { transition-property: scale, background-color; transition-duration: 0.1s; }
+.speed-btn:active { scale: 0.92 0.92; }
+.chip { transition-property: border-color, scale; transition-duration: 0.1s; }
+.chip:active { scale: 0.96 0.96; }
+
+/* windows: a softer close button that turns red only on hover */
+.win-btn { transition-property: background-color; transition-duration: 0.1s; }
+.win-btn:hover .win-btn-ico { -unity-background-image-tint-color: var(--c-text); }
+
+/* settings: each section sits on its own card with a clear heading */
+.set-h { margin-top: 18px; margin-bottom: 8px; padding-top: 14px; border-top-width: 1px; border-top-color: var(--c-text-a08); font-size: 16px; letter-spacing: 0.5px; color: var(--c-text-d07); }
+.set-vol { height: 40px; margin: 2px 0; }
+.set-vol-name { width: 124px; font-size: 15px; color: var(--c-text); -unity-font-style: bold; }
+.set-vol-pct { width: 48px; font-size: 14px; color: var(--c-text-d15); }
+.set-opt .btn { min-width: 92px; }
+
+/* title-screen modals (Settings, Achievements) */
+.modal-veil { background-color: rgba(0, 0, 0, 0.62); }
+.modal { width: 540px; padding: 22px 24px; border-radius: var(--r-20); border-color: var(--c-surface-l22); }
+.modal-scroll { max-height: 620px; }
+.title-cta:hover { scale: 1.02 1.02; }
+.title-cta:active { scale: 0.96 0.96; }

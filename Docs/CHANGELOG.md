@@ -13,6 +13,7 @@
 - **Ön kapı** (sahnede "Front Entrance", menü **Indie Founder 3D → Build Front Entrance**): arka duvardaki kapı artık sokağa açılan gerçek bir giriş. İçeride kasa ve paspas var; dışarıda boyalı kapı kanadı (pirinç kulp, mektup yarığı, kapı numarası), saçak, fener, iki basamak, paspas ve saksılar var. Oda büyüyünce duvarla birlikte kayar. 1 yeni test: `S22EntranceTests` (toplam 143/143).
 ### Değişti
 - Ayarlar menüsü MVP için sadeleşti: tüm başlık ve düğmeler Türkçe/İngilizce; sıra Dil → Ses (Müzik, Efektler) → Grafik → Optimize → Ekran; çalışmayan "Google Play / App Store bağla" düğmeleri ve "müzik yakında" notu kaldırıldı. Müzik %0'da duraklar.
+- Butonlar ve menüler: daha büyük dokunma alanı (42 px, küçükler 36 px), kalın etiketler, basınca içeri gömülen alt kenar ve hafif küçülme, belirgin "seçili" görünümü; dock simgeleri üzerine gelince kalkar; Ayarlar bölümleri çizgiyle ayrılır; başlık ekranı pencereleri daha geniş ve okunur.
 - Kapı kanadı kapalı (paketteki model aralık duruyordu) ve duvar yüksekliğine indirildi; eskiden duvarın üstünden taşıyordu.
 - Açılış ekranında sol üstte pencerede yanıp sönen küçük sarı kareler ("şehir ışıkları") kaldırıldı; dağınık piksel gibi görünüyordu.
 - Varsayılan görünüm: mor/lacivert cam paneller yerine sıcak koyu paneller, turkuaz vurgu, hardal butonlar, daha az yuvarlak köşeler, başlıklarda Space Grotesk; uygulama ve oyun kapağı renkleri toprak tonlarına çekildi. `FounderOS.uss` içindeki tüm renkler artık tema değişkeni.
